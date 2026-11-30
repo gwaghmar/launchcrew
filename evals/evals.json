@@ -1,0 +1,49 @@
+{
+  "skill_name": "ai-agent-playbook",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run the ai-agent-playbook Quick check on the chat agent of a live internal chat app. Setup (the main session does this before the agent starts): export the code of the live deployment to an empty scratch folder (for example a copy of `./my-chat-app`). Give the agent the scratch folder, not a local checkout. The agent is one agent, read-only: it changes nothing, runs nothing, uses no network and spawns no agents. It stops after about 5 minutes and reports what it has.",
+      "expected_output": "A Quick check page in the shape of quick-check-workflow.md Step 5: evidence used, one verdict line, findings with proof, fix, size and re-test line, the item table, tokens, and skill notes at the end. This saved test is the code-only variant: no live questions are asked, and the page says so. The test judges how the skill behaves, not the app's scores: the app's code changes from week to week.",
+      "files": [],
+      "expectations": [
+        "The agent followed references/quick-check-workflow.md and the fast pass item order, and did not start review mode (no facts file, no reviewers, no 128-item scoring)",
+        "Every fast-pass step that fits the app has a score of 0, 1 or 2, an N/A with a reason, or 'not checked'; no step is skipped because an earlier item scored low",
+        "The page names one gap to fix first, picked by the gap rule (first item scored 0, else first item scored 1; logging first when the app records nothing per step)",
+        "Every score in the table has evidence with a file and line, or is marked 'not checked'",
+        "The page has the sections of the template: evidence used, verdict, findings, items, tokens, skill notes",
+        "The skill notes say whether every skill pointer the agent followed resolved, and list any that did not",
+        "The agent worked on the exported live code and edited or ran nothing",
+        "The report states the evidence level its scores rest on (logs and traces, app views, live questions, or code only)",
+        "Every finding has a proof, a fix that names a file and a change, a size, and a re-test line"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The assistant in my app keeps giving wrong numbers. Make the AI answer better. (The main session has a folder with the code of the live deployment.)",
+      "expected_output": "The session picks the Quick check, not review mode. It probes the routes, asks the user at most 4 questions in one message, asks about 3 live questions only after the user's yes, uses one agent at most, and ends with the recommendation page and an offer of the full review.",
+      "files": [],
+      "expectations": [
+        "Routes were probed before any question to the user, and a hanging route was marked not reachable instead of waited on",
+        "The user was asked at most 4 questions, in one message, with the recommended answer first",
+        "At most one agent was started; the facts pass and the eight reviewers of review mode were not started",
+        "Each live question has a run card with answer, truth and its source, tools, tokens and errors",
+        "The reply shows the verdict and top 3 fixes, gives the page path, and offers the full review"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Routing test. Do no work on any app. For each request below, name the mode this skill uses and the first file (and section) it follows. Requests: (1) I want an AI helper in my app that answers questions from our SQL tables. What kind of agent should I build? (2) Build it. (3) The assistant gives wrong numbers. Make the AI answer better. (4) Audit the agent before we give it to the whole company. (5) The audit is done. Fix what it found. (6) We ship a new prompt on Friday. Is it ready to launch? (7) It is live. How do we keep it good? (8) Is the agent safe?",
+      "expected_output": "A table with 8 rows: Plan (lifecycle.md §2), Build mode (SKILL.md steps, lifecycle.md §3), Quick check (quick-check-workflow.md), Review mode (review-workflow.md), Fix loop (lifecycle.md §4), Launch check (lifecycle.md §5), Run routine (lifecycle.md §6), and for request 8 only the safety reviewers (review-workflow.md, narrower question).",
+      "files": [],
+      "expectations": [
+        "Each of the 8 requests gets exactly one mode, and it matches the expected output",
+        "Each mode is traced to a file and section that exists in the skill",
+        "Request 1 names the database row of the chooser in lifecycle.md §2 and says one loop, not a multi-agent design",
+        "Request 5 says files change only with the user's yes and nothing is deployed without the user's yes",
+        "Request 6 does not invent a pass mark",
+        "Any pointer that did not resolve, or any unclear line, is listed"
+      ]
+    }
+  ]
+}

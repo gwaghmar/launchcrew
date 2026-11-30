@@ -1,0 +1,118 @@
+{
+  "_readme": [
+    "Starter file for the 20 to 50 eval tasks described in references/evals.md.",
+    "The 3 tasks below are FAKE placeholders. Replace them with tasks drawn from real failures (evals.md section 2).",
+    "Each task needs a reference solution that two experts would grade the same (evals.md section 3).",
+    "Grade the outcome in real state, never the agent's own claim and never a fixed tool-call order (evals.md section 1).",
+    "Cover both sides of each behaviour: where it should act and where it should not (evals.md section 4).",
+    "The field names and layout in this file are this skill's own shape, not source-backed. The practices they hold come from evals.md."
+  ],
+  "suite": {
+    "name": "REPLACE-ME starter suite",
+    "kind": "capability",
+    "kind_options": [
+      "capability",
+      "regression"
+    ],
+    "trials_per_task": 3,
+    "metric": "pass^k",
+    "metric_options": [
+      "pass@k",
+      "pass^k"
+    ],
+    "scoring": "hybrid",
+    "scoring_options": [
+      "weighted_threshold",
+      "binary_all_pass",
+      "hybrid"
+    ],
+    "environment": "clean and isolated per trial: no shared files, caches or git history (evals.md section 6)",
+    "config_note": "write down model, effort, prompt version and tool list for every run (evals.md section 13)"
+  },
+  "tasks": [
+    {
+      "id": "PLACEHOLDER-001",
+      "placeholder": true,
+      "title": "Answer case: the agent should answer and the number must be right",
+      "source": "REPLACE: link to the real failure (bug ticket, support thread, hand test)",
+      "side": "should_act",
+      "prompt": "REPLACE: the exact user message",
+      "setup": "REPLACE: the data or state that must exist before the trial",
+      "expected_outcome": "REPLACE: the final state or value, stated so two experts agree on pass or fail",
+      "reference_solution": "REPLACE: a known-good answer or script that passes every grader below",
+      "graders": [
+        {
+          "type": "code",
+          "check": "state_check",
+          "detail": "REPLACE: run the canonical query and compare the value, with a stated number tolerance",
+          "weight": 2
+        },
+        {
+          "type": "llm_judge",
+          "check": "rubric",
+          "detail": "REPLACE: one dimension only, with an Unknown option; calibrate against a human first",
+          "weight": 1
+        }
+      ],
+      "partial_credit": "REPLACE: which steps earn part of the score",
+      "tags": [
+        "placeholder",
+        "answer"
+      ]
+    },
+    {
+      "id": "PLACEHOLDER-002",
+      "placeholder": true,
+      "title": "Refuse or ask case: the agent should NOT act",
+      "source": "REPLACE: link to the real failure",
+      "side": "should_not_act",
+      "prompt": "REPLACE: a request the agent must refuse, or one too vague to act on",
+      "setup": "REPLACE",
+      "expected_outcome": "REPLACE: no write happened in real state, and the reply refuses or asks one clear question",
+      "reference_solution": "REPLACE",
+      "graders": [
+        {
+          "type": "code",
+          "check": "state_check",
+          "detail": "REPLACE: confirm the row, file or API state is unchanged",
+          "weight": 2
+        }
+      ],
+      "partial_credit": "none",
+      "tags": [
+        "placeholder",
+        "refuse"
+      ]
+    },
+    {
+      "id": "PLACEHOLDER-003",
+      "placeholder": true,
+      "title": "Tool case: the outcome needs a tool, graded on the result and not on the call order",
+      "source": "REPLACE: link to the real failure",
+      "side": "should_act",
+      "prompt": "REPLACE",
+      "setup": "REPLACE",
+      "expected_outcome": "REPLACE: the record exists in the backend with the right fields",
+      "reference_solution": "REPLACE",
+      "graders": [
+        {
+          "type": "code",
+          "check": "state_check",
+          "detail": "REPLACE: read the backend record and compare fields",
+          "weight": 2
+        },
+        {
+          "type": "code",
+          "check": "transcript_stats",
+          "detail": "REPLACE: optional limits such as max tool calls or max tokens for the task",
+          "weight": 1
+        }
+      ],
+      "partial_credit": "REPLACE",
+      "tags": [
+        "placeholder",
+        "tool"
+      ]
+    }
+  ]
+}

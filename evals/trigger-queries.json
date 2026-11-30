@@ -1,0 +1,22 @@
+[
+  {"query": "review the agent in ./my-chat-app, the chat one. is it safe to give to the wider team or will it leak stuff", "should_trigger": true},
+  {"query": "the assistant keeps giving wrong totals for APAC when people ask about last month. make the AI answer better", "should_trigger": true},
+  {"query": "i want to add evals to the research agent. where do i start, how many test tasks, and how do i grade them", "should_trigger": true},
+  {"query": "the event planner agent is slow and the openrouter bill per chat is too high. what do i cut first, tools or context?", "should_trigger": true},
+  {"query": "im building a support chatbot for the store that can look up orders with tool calls and hand off to a human when stuck. plan the agent for me end to end", "should_trigger": true},
+  {"query": "what are the new practices for AI apps this month? anything we should change in how our agents are built", "should_trigger": true},
+  {"query": "users can paste any text into the pricing assistant and it reads sql rows. how do i stop prompt injection and put a spend cap per user", "should_trigger": true},
+  {"query": "design the chat screen for the planning agent: it should show the plan first, ask approval before writes, and show tool steps while it runs. which components do i use", "should_trigger": true},
+  {"query": "fix the failing test in tests/convert.test.ts, it says expected 3 but got 4 after the daylight saving change", "should_trigger": false},
+  {"query": "write a linkedin post about how AI agents are changing finance reporting teams, 150 words, no hype", "should_trigger": false},
+  {"query": "whats the price of claude fable per million tokens in and out, and does prompt caching change it", "should_trigger": false},
+  {"query": "redesign the product page hero for the online store so it looks less templated, bigger photo, serif heading", "should_trigger": false},
+  {"query": "make me a skill that turns my meeting notes into a list of action items with owners", "should_trigger": false},
+  {"query": "summarize what people on reddit and hacker news said about cursor vs claude code in the last 30 days", "should_trigger": false},
+  {"query": "the supabase migration for the signup table fails with a foreign key error on attendee_id. fix the migration file", "should_trigger": false},
+  {"query": "add a dark mode toggle to the settings page using the shadcn switch component and remember the choice", "should_trigger": false},
+  {"query": "refresh the playbook, its been over a month. see whats new from anthropic and openai and show me the sources before you add anything", "should_trigger": true},
+  {"query": "i want an AI helper inside the pricing app that answers pricing questions from our sql tables. what kind of agent should i build and what screen should it have", "should_trigger": true},
+  {"query": "the planner assistant goes to the whole team next week. is it ready to launch? what must be in place before i turn it on", "should_trigger": true},
+  {"query": "is the event site ready to launch? check the signup form works and the phone layout looks right", "should_trigger": false}
+]
