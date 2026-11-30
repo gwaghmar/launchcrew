@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d">
+  <title id="t">AI Agent Playbook</title>
+  <desc id="d">A skill for building, reviewing and fixing AI agents, with 8 modes: plan, build, quick check, audit, fix loop, launch check, run routine, refresh.</desc>
+  <rect width="1280" height="640" fill="#0f1720"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#ff7a1a"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <text x="80" y="120" font-family="Menlo, Courier New, monospace" font-size="24" fill="#ff7a1a">SKILL.md  /  Claude Code</text>
+    <text x="80" y="220" font-size="88" font-weight="700" fill="#f4f1ea">AI Agent Playbook</text>
+    <text x="80" y="282" font-size="34" fill="#c9d1d9">Build, review and fix an AI agent with ranked rules,</text>
+    <text x="80" y="326" font-size="34" fill="#c9d1d9">dated sources and a scored audit.</text>
+  </g>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" fill="#f4f1ea">
+    <rect x="80"  y="400" width="140" height="52" rx="26" fill="#1c2733" stroke="#3a4a5c"/><text x="150" y="434" text-anchor="middle">Plan</text>
+    <rect x="236" y="400" width="140" height="52" rx="26" fill="#1c2733" stroke="#3a4a5c"/><text x="306" y="434" text-anchor="middle">Build</text>
+    <rect x="392" y="400" width="200" height="52" rx="26" fill="#1c2733" stroke="#3a4a5c"/><text x="492" y="434" text-anchor="middle">Quick check</text>
+    <rect x="608" y="400" width="140" height="52" rx="26" fill="#1c2733" stroke="#3a4a5c"/><text x="678" y="434" text-anchor="middle">Audit</text>
+    <rect x="764" y="400" width="160" height="52" rx="26" fill="#1c2733" stroke="#3a4a5c"/><text x="844" y="434" text-anchor="middle">Fix loop</text>
+    <rect x="80"  y="468" width="220" height="52" rx="26" fill="#1c2733" stroke="#3a4a5c"/><text x="190" y="502" text-anchor="middle">Launch check</text>
+    <rect x="316" y="468" width="220" height="52" rx="26" fill="#1c2733" stroke="#3a4a5c"/><text x="426" y="502" text-anchor="middle">Run routine</text>
+    <rect x="552" y="468" width="160" height="52" rx="26" fill="#1c2733" stroke="#3a4a5c"/><text x="632" y="502" text-anchor="middle">Refresh</text>
+  </g>
+  <text x="80" y="590" font-family="Menlo, Courier New, monospace" font-size="22" fill="#8b98a5">github.com/gwaghmar/ai-agent-playbook  |  MIT</text>
+</svg>

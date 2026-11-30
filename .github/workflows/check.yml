@@ -1,0 +1,33 @@
+name: check
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: JSON files parse
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          bad = 0
+          for f in glob.glob('**/*.json', recursive=True):
+              try:
+                  json.load(open(f))
+              except Exception as e:
+                  print(f'{f}: {e}'); bad += 1
+          sys.exit(1 if bad else 0)
+          PY
+      - name: Reference paths in SKILL.md exist
+        run: |
+          missing=0
+          for p in $(grep -oE 'references/[A-Za-z0-9._-]+\.md' SKILL.md | sort -u); do
+            [ -f "$p" ] || { echo "missing: $p"; missing=1; }
+          done
+          exit $missing
+      - name: No em dashes in Markdown
+        run: |
+          if grep -rn --include='*.md' "$(printf '\342\200\224')" .; then
+            echo "em dash found"; exit 1
+          fi

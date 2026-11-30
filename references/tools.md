@@ -62,6 +62,26 @@ Added 2026-11-16. One practitioner's view; use as a debugging hint.
 - Models are trained on certain tools and environments. A tool that looks different from the training ones gets botched first calls; smaller models often fail the first attempt and then fix the parameters (Breunig, Oct 2026, practitioner).
 - A prompt that repeats one instruction many times or uses all-caps is a sign you are working against trained behaviour ("fighting the weights"). His example: tool instructions that ask for parallel tool calls again and again (Breunig, Oct 2026, practitioner).
 
+## 11. Design tools for agents, then test them (added 2026-11-30)
+Added 2026-11-30. The source is older than the 30-day window; it is used because SKILL.md, "Known gaps", had no in-window source for this topic.
+Section 1 to 3 hold the Nov 2025 rules; this adds the Sep 2025 post.
+- Build a few tools for the workflows your eval tasks cover, then add more. Do not wrap every API endpoint. Merge chains into one call: `schedule_event`, not `list_users`, `list_events` and `create_event`. Avoid tools that overlap (Anthropic writing tools, Sep 2025).
+- Namespace by service and resource (`asana_search`, `asana_projects_search`). Prefix and suffix naming change results, so test both (Anthropic writing tools, Sep 2025).
+- Return high-signal fields such as `name` and `file_type`. Leave out `uuid` and `mime_type`. Turning UUIDs into readable names, or a 0-indexed scheme, improved retrieval precision and cut made-up IDs (Anthropic writing tools, Sep 2025).
+- Offer a `response_format` choice (`DETAILED` or `CONCISE`). In the post's Slack example a detailed reply was 206 tokens and a concise one 72. Detailed carries the IDs needed for follow-up calls (Anthropic writing tools, Sep 2025).
+- Use pagination, filters, range selection and truncation, all with defaults. Claude Code caps a tool response at 25,000 tokens by default. A truncation message should steer the agent to a narrower query (Anthropic writing tools, Sep 2025).
+- Errors are specific and say what to do next, not a code or a traceback. Parameter names are unambiguous (`user_id`, not `user`). Describe a tool as you would to a new hire and write out the implicit context (Anthropic writing tools, Sep 2025).
+- MCP tool annotations can mark tools that reach the open world or make destructive changes. Use them with, not instead of, a code-level gate (Anthropic writing tools, Sep 2025; gate: `guardrails-and-permissions.md` §3).
+- Test loop: prototype the tools, write dozens of realistic tasks with a checkable outcome, run each in a plain loop, and record accuracy, runtime, call count, tokens and tool errors. Read the transcripts. Many redundant calls point to pagination or limits; many invalid-parameter errors point to a clearer description or an example. Keep a held-out task set so you do not overfit (Anthropic writing tools, Sep 2025). Verifiers must not reject a right answer for formatting.
+
+## 12. MCP tools as code (added 2026-11-30)
+Added 2026-11-30. The source is older than the 30-day window; it is used because SKILL.md, "Known gaps", had no in-window source for this topic.
+This is the MCP form of §4. Start with defer-loading (§3). Move to this form only if you already run a sandbox (this skill's own advice, not source-backed).
+- Loading every MCP tool definition up front, and passing big results through the model, costs tokens and time. Show the tools as files in a directory, one per tool, or add a `search_tools` tool with a detail level (name only, name and description, full schema) (Anthropic code execution with MCP, Nov 2025).
+- Filter big data in the execution environment. In the post's 10,000-row example the model sees only the 5 rows the code logs. Put loops, branches and error handling in code. The post's example fell from about 150,000 tokens to about 2,000 (Anthropic code execution with MCP, Nov 2025; the example is the vendor's own, no method given).
+- Results stay in the sandbox unless the code returns or logs them. For personal data, the client can swap emails and phone numbers for tokens before the model sees them and swap them back on later tool calls (Anthropic code execution with MCP, Nov 2025).
+- Cost: agent-written code needs a sandbox, resource limits and monitoring. Weigh that against the token savings (Anthropic code execution with MCP, Nov 2025; sandbox rules: `guardrails-and-permissions.md` §9, §12).
+
 ## Do / Don't
 - DO give each tool a distinct verb-noun name and a return-format note.
 - DO add 1 to 5 input examples where formats or IDs are non-obvious.
@@ -75,3 +95,5 @@ Added 2026-11-16. One practitioner's view; use as a debugging hint.
 - DO give each skill an owner and delete skills nobody uses (§9).
 - DON'T paste retrieved reference text into the prompt from code; let the model look it up (§9).
 - DON'T read repetition and all-caps in a prompt as a fix; it is a sign the tool's shape fights trained behaviour (§10).
+- DO merge tool chains into one task-shaped tool, return readable names, and offer a concise format (§11).
+- DON'T return raw IDs and full objects by default; cap and paginate (§11).

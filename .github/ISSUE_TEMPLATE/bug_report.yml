@@ -1,0 +1,26 @@
+name: Bug report
+description: The skill gave a wrong answer, did not start, or a file is broken.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the request you made and what the skill did.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      description: For example Claude Code, Codex, Cursor.
+  - type: input
+    id: refresh
+    attributes:
+      label: Last refresh date in SKILL.md

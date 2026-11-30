@@ -10,7 +10,7 @@ Contents: §1 the modes, §2 pick the kind of agent, §3 Build mode in phases, �
 | Plan | Pick the kind of agent | A new AI app or feature, before any code | One line: screen, agent shape, must-have parts, how to test | §2 |
 | Build | Build mode | Building the agent | A working agent with tests | SKILL.md Build mode, phases in §3 |
 | Check | Quick check | "Make the AI answer better", a fast look | One recommendation page, then a fix loop | quick-check-workflow.md |
-| Audit | Review mode | "Review", "audit" | A scored report, 128 items | review-workflow.md |
+| Audit | Review mode | "Review", "audit" | A scored report, 134 items | review-workflow.md |
 | Fix | Fix loop | After a Quick check or an audit, when files may be changed | Each finding marked fixed, not fixed or worse | quick-check-workflow.md Step 6; §4 |
 | Launch | Launch check | Before go-live, and before a prompt, tool or model change ships | A list with evidence: go, not yet, not checked, or does not apply | §5 |
 | Run | Run routine | The app is live | Weekly notes, new eval tasks, alarms | §6 |

@@ -115,6 +115,20 @@ Added 2026-11-16.
 - Server-held conversation state is best-effort. With Claude message threads the app stays the source of truth: keep your own copy of every message and build the replay path from the start. A continue request that fails returns 404 `thread_not_found`; resend the full conversation in a new create request (Claude message threads doc, read 2026-11-16, official doc).
 - Keep history append-only apart from compaction and context editing. On Claude Fable 5.2 a request that edits the system prompt, tools or an earlier message and then sends back a later thinking block returns a 400 error (Claude release notes, Nov 2026; Claude Fable 5.2 prompting guide, read 2026-11-16, official doc). Cost side: context-and-cost.md §9.
 
+## 13. Multi-agent orchestration: when it pays, how to brief it (added 2026-11-30)
+Added 2026-11-30. The source is older than the 30-day window; it is used because SKILL.md, "Known gaps", had no in-window source for this topic.
+This is a 2025 post on a research system. §9 (Oct 2026) is the gate to pass first.
+- Pattern: a lead agent plans, starts subagents in parallel, and combines their results. It fits breadth-first work that splits into independent parts and is bigger than one window. It fits badly when agents need shared context or have many dependencies, such as most coding work (Anthropic multi-agent research, Jun 2025).
+- Cost: in the post, agents use about 4 times the tokens of chat and multi-agent systems about 15 times. Token use alone explained about 80% of the score spread on BrowseComp. Use it only where the task is worth that spend (Anthropic multi-agent research, Jun 2025; numbers are the lab's own evals).
+- The post's result: an Opus 4 lead with Sonnet 4 subagents scored 90.2% higher than single-agent Opus 4 on its internal research eval, and parallel work cut research time by up to 90% (Anthropic multi-agent research, Jun 2025; internal eval, unchecked claim).
+- Put a scaling rule in the lead's prompt: simple fact-finding, 1 agent and 3 to 10 tool calls; comparisons, 2 to 4 subagents with 10 to 15 calls each; complex research, more than 10 subagents. Observed failure without it: 50 subagents for a simple query (Anthropic multi-agent research, Jun 2025).
+- Brief every subagent with an objective, an output format, guidance on tools and sources, and the task boundary. Vague briefs caused duplicate work and gaps (Anthropic multi-agent research, Jun 2025).
+- Start searches short and broad, then narrow. Other failures seen: endless search for sources that do not exist, going on after enough results, preferring SEO pages over primary sources, and searching the web for facts that live in internal tools (Anthropic multi-agent research, Jun 2025).
+- The lead saves its plan to memory, because context past 200,000 tokens is cut. Subagents write output to external storage and pass back a light reference, which loses less and costs fewer tokens (Anthropic multi-agent research, Jun 2025).
+- Evals: judge the end state and a reasonable process, not a fixed step order. About 20 realistic queries are enough to start. One LLM-judge prompt with a rubric (factual accuracy, citation accuracy, completeness, source quality, tool efficiency) was the most consistent and closest to human judgment. Human testing still found edge cases and source biases. Small lead changes shift subagent behaviour, so test the interaction too (Anthropic multi-agent research, Jun 2025).
+- Production: make runs resumable with checkpoints and retries, and tell the agent when a tool fails so it can adapt. Use rainbow deployments (old and new versions side by side) so a release does not cut running agents. A lead that waits for subagents is a bottleneck; async removes it but adds coordination and error-handling work (Anthropic multi-agent research, Jun 2025).
+- Conflict: this post defaults to an orchestrator with parallel subagents, while §9 says one loop first and keeps a subagent for only three reasons. Both are Anthropic. Run §9 first. Parallel read-only research is the second §9 reason, so this section applies when you pass that test. Coding tasks stay on one loop.
+
 ## Do / Don't
 - DO start with the simplest loop, measure, add parts one at a time.
 - DO keep a progress file, feature list and git commits as the agent's memory.
@@ -131,3 +145,5 @@ Added 2026-11-16.
 - DON'T give each team its own subagent.
 - DON'T let several agents write the same memory page.
 - DON'T edit earlier turns of a live conversation; append.
+- DO write a scaling rule (agents and calls per task size) into the lead prompt (§13).
+- DON'T start subagents for a task that does not split into independent parts (§13).

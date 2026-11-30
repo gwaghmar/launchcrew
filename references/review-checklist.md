@@ -6,7 +6,7 @@ Scoring note: the points, weights and pass bar below are this skill's own framin
 
 How to score: each item 0 (missing), 1 (partial), 2 (done). Sections weight by impact. Report the section scores and the top 5 fixes.
 
-Size: 128 items in 20 sections (A to T). 83 items (A to O) date from 2026-11-05. 45 were added 2026-11-16 from sources dated 2026-10-17 to 2026-11-16: sections P to T, plus B7, B8, D5, E8, F5 to F8, G5, I9, L9 to L12 and N4. No older item was renumbered or reworded.
+Size: 134 items in 20 sections (A to T). 83 items (A to O) date from 2026-11-05. 45 were added 2026-11-16 from sources dated 2026-10-17 to 2026-11-16: sections P to T, plus B7, B8, D5, E8, F5 to F8, G5, I9, L9 to L12 and N4. 6 were added 2026-11-30 from older official sources named in SKILL.md, "Known gaps": B9, C5, C6, E9, E10 and F9. No older item was renumbered or reworded.
 
 Not every section fits every app. Score an item N/A, with a one-line reason, when the app has no such feature (no document corpus, no voice, no file upload, no support queue, not a React stack). Never score N/A to skip work.
 
@@ -33,6 +33,7 @@ Merged items (IDs kept stable, nothing renumbered): O5 merged into H4. Parts of 
 | B6 | LLM judges score one dimension each, with an Unknown option, calibrated to humans | evals.md §5 | Anthropic evals, Jan 2026 |
 | B7 | LLM graders use yes/no criteria, were checked against blind human labels, and a broken grader item is flagged and excluded, not silently scored (one judge per dimension: B6) | evals.md §11 | Anthropic safety evals, Nov 2026 |
 | B8 | Eval reports carry a confidence interval or spread, the per-case diff, and the full config (model version, prompts, grader version, date) | evals.md §12, §13, §15 | Anthropic safety evals, Nov 2026; Google hill-climbing evals, Oct 2026 |
+| B9 | Eval infrastructure is a controlled variable: each task has a guaranteed resource amount and a separate kill limit, infra errors are counted apart from model failures, and reports name limits, time limit and hardware | evals.md §16 | Anthropic infrastructure noise, Feb 2026 |
 
 ## C. Tools (weight 2)
 | # | Check | Home | Source |
@@ -41,6 +42,8 @@ Merged items (IDs kept stable, nothing renumbered): O5 merged into H4. Parts of 
 | C2 | Tools with IDs, dates or nested params carry 1 to 5 input examples | tools.md §2 | Anthropic tool use, Nov 2025 |
 | C3 | Tool definitions under ~10K tokens or defer-loaded; 3 to 5 core tools always loaded | tools.md §3 | Anthropic tool use, Nov 2025 |
 | C4 | Large results are filtered in code before reaching the model | tools.md §4 | Anthropic tool use, Nov 2025 |
+| C5 | Tools are few and task-shaped (chains merged, no overlap), namespaced, return readable names with a concise option, cap and paginate results, give actionable errors, and were tuned from transcripts of a held-out task set | tools.md §11, §12 | Anthropic writing tools, Sep 2025; Anthropic code execution with MCP, Nov 2025 |
+| C6 | Each skill has a valid name and a what-and-when description, SKILL.md under 500 lines with detail in one-level-deep files, and no shell wildcard in `allowed-tools` (third-party skills: E8) | agent-skills.md §1 to §4 | Agent Skills spec, read 2026-11-30, official doc; Anthropic skills, Oct 2025 |
 
 ## D. Context and cost (weight 2)
 | # | Check | Home | Source |
@@ -62,6 +65,8 @@ Merged items (IDs kept stable, nothing renumbered): O5 merged into H4. Parts of 
 | E6 | Agent code runs in a container or sandbox with egress limits | guardrails-and-permissions.md §9 | Anthropic C compiler, Feb 2026; MLflow, May 2026, vendor |
 | E7 | SQL access is read-only or scoped; no production migrations from the agent path | guardrails-and-permissions.md §1 | Anthropic auto mode, Mar 2026 (incident list) |
 | E8 | MCP servers come from an approved list, tool descriptions are hash-pinned and re-checked each session, and no usable credential or metadata access sits inside the agent sandbox (secrets and generated code: E4) | guardrails-and-permissions.md §12, §13 | OWASP agentic guide v2, Nov 2026, standards body; CSA MCPhantom, Nov 2026, industry body |
+| E9 | An MCP server you build or connect checks token audience (no passthrough), asks per-client consent, binds state handles to the verified user, uses least-privilege scopes with step-up, and any client that fetches server-given URLs blocks private ranges and bad schemes (which servers to trust: E8) | guardrails-and-permissions.md §14 | MCP security best practices, read 2026-11-30, official doc |
+| E10 | A computer-use or browser agent runs in a dedicated VM or container with a domain allowlist and no account logins, and a person confirms real-world actions before each batch block | guardrails-and-permissions.md §15 | Claude computer use docs, read 2026-11-30, official doc |
 
 ## F. State and harness (weight 2)
 | # | Check | Home | Source |
@@ -74,6 +79,7 @@ Merged items (IDs kept stable, nothing renumbered): O5 merged into H4. Parts of 
 | F6 | Background or scheduled agents take every event through a durable inbox with a status per event, dedupe, and one active worker | harness-and-loop.md §10 | Anthropic always-on agents, Nov 2026 |
 | F7 | Agent memory holds only what cannot be looked up again; the always-loaded layer is a short index; there is a way to check or delete stale notes (user memory controls: L3) | harness-and-loop.md §11; context-and-cost.md §13 | Anthropic agent memory, Nov 2026 |
 | F8 | Conversation history is append-only (no edits to system prompt, tools or earlier turns mid-conversation), and long runs save checkpoints with repeat-safe external writes | harness-and-loop.md §12; context-and-cost.md §9 | Claude release notes, Nov 2026; Claude Fable 5.2 prompting guide, read 2026-11-16, official doc; Microsoft Foundry Copilot harness, Oct 2026, official vendor post |
+| F9 | A multi-agent system has a written scaling rule in the lead prompt, every subagent brief states objective, output format, tools and boundary, and token cost per task is tracked against a single-agent baseline (subagent reasons: F5) | harness-and-loop.md §13 | Anthropic multi-agent research, Jun 2025 |
 
 ## G. Observability (weight 2)
 | # | Check | Home | Source |

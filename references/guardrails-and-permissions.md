@@ -84,6 +84,30 @@ Sources dated 2026-10-17 to 2026-11-16. Injection design rules, test suites and 
 - Per server, check the sign-in, the tools and the descriptions. Prefer OAuth with one credential per agent over a shared long-lived key in a config file. Re-check on change: a remote server can change tools and descriptions with no new release (Spellwarden census, Nov 2026, vendor research).
 - Skills: no framework exposes a hook on skill load yet. Pin a digest when a skill is registered and verify it when the skill loads (OWASP agentic guide v2, Nov 2026, standards body).
 
+## 14. MCP servers and clients: protocol-level security (added 2026-11-30)
+Added 2026-11-30. The source is older than the 30-day window; it is used because SKILL.md, "Known gaps", had no in-window source for this topic.
+Source is the MCP draft specification page. Session handling differs in protocol version 2025-11-25 and earlier; check the version you ship. §13 covers which servers to trust. This section covers how to build or connect one safely.
+- Proxy servers that front a third-party API with one static client ID must ask the user for consent per client, before the third-party flow starts. Keep a per-user list of approved client IDs and check it first (MCP security best practices, read 2026-11-30, official doc).
+- The consent page names the requesting client, shows the scopes and the registered redirect URI, has CSRF protection, and cannot be put in an iframe (`frame-ancestors` or `X-Frame-Options: DENY`) (MCP security best practices, read 2026-11-30, official doc).
+- Consent cookies: `__Host-` prefix, `Secure`, `HttpOnly`, `SameSite=Lax`, signed or kept in a server session, and bound to one client ID, not "this user agreed" (MCP security best practices, read 2026-11-30, official doc).
+- Match `redirect_uri` by exact string with the registered value. No patterns or wildcards. Use a random, single-use OAuth `state` with a short life (the page's example is 10 minutes), and set the state cookie only after the user approves consent (MCP security best practices, read 2026-11-30, official doc).
+- A server must not accept any token that was not issued for that server. Check the audience claim. Never pass a client's token on to a downstream API ("token passthrough"): it breaks rate limits and audit trails and lets a stolen token use the server as a proxy (MCP security best practices, read 2026-11-30, official doc).
+- A state handle (cart ID, workflow ID) passed as a tool argument is not proof of identity. Make handles random, let them expire, and key stored state by the user ID taken from the verified token, not from the request. Reject a handle shown by another user (MCP security best practices, read 2026-11-30, official doc).
+- Clients that fetch OAuth URLs from a server (SSRF): require HTTPS, block private, loopback and link-local ranges (`169.254.0.0/16` holds cloud metadata), check every redirect hop, pin DNS between check and use, and send server-side fetches through an egress proxy. Do not write your own IP parser; octal, hex and IPv4-mapped forms get past hand-made checks (MCP security best practices, read 2026-11-30, official doc).
+- Allow only `http` and `https` in authorization URLs. Reject `javascript:`, `data:`, `file:` and similar. Never open a URL through a shell command (MCP security best practices, read 2026-11-30, official doc).
+- Local servers: before a one-click install, show the full command, say it runs code with the client's privileges, and require a yes. Run it in a sandbox with minimal file and network access. A server meant for local use should use `stdio`, or an HTTP transport that needs a token or a restricted socket (MCP security best practices, read 2026-11-30, official doc).
+- Scopes: start with a small read-only set. Raise it with a targeted `WWW-Authenticate` scope challenge when a risky tool is first used. No wildcard or all-access scopes. Do not treat a scope claimed in a token as enough: check authorization in server code. Log each elevation with a correlation ID (MCP security best practices, read 2026-11-30, official doc).
+
+## 15. Computer-use and browser agents (added 2026-11-30)
+Added 2026-11-30. The source is older than the 30-day window; it is used because SKILL.md, "Known gaps", had no in-window source for this topic.
+Source is Anthropic's computer use tool doc. It has no date; the toolset name `computer_toolset_20260801` is the in-product proof that it is current. Other rules for these agents: §12 (OWASP) and `security-and-abuse.md` §2.
+- Run it in a dedicated virtual machine or container with minimal privileges (Claude computer use docs, read 2026-11-30, official doc).
+- Give it no account logins or other sensitive data. Allow only a list of domains on the network (Claude computer use docs, read 2026-11-30, official doc).
+- A person confirms any action with real-world effect and any step that needs consent: cookie banners, payments, terms of service. For batched actions, ask before each block, because one turn can finish a multi-step action (Claude computer use docs, read 2026-11-30, official doc).
+- The model may follow instructions it reads on a page or in an image, even against yours. Anthropic trains against this and adds classifiers on returned screenshots, but the doc says the other controls still matter, most of all with no human in the loop (Claude computer use docs, read 2026-11-30, official doc).
+- Tell end users the risks and get their consent before you turn computer use on in your product (Claude computer use docs, read 2026-11-30, official doc).
+- Conflict: the doc lets a task that must log in pass credentials to the model in tagged text, while §8 keeps secrets out of reach of the agent. Follow §8: no credentials by default. If a login cannot be avoided, use a throwaway low-privilege account (this skill's own advice, not source-backed).
+
 ## Do / Don't
 - DO layer an input probe and an action classifier.
 - DO drop blanket allow rules in autonomous mode.
@@ -99,3 +123,6 @@ Sources dated 2026-10-17 to 2026-11-16. Injection design rules, test suites and 
 - DON'T leave a usable token or cloud metadata access inside the sandbox (section 12).
 - DON'T let the agent pick which MCP server or package to install from memory (section 13).
 - DON'T read a registry listing as a security review (section 13).
+- DO check token audience and per-client consent in any MCP server you build (section 14).
+- DO run computer-use agents in a VM with a domain allowlist and a person confirming real-world actions (section 15).
+- DON'T pass a client's token through to a downstream API (section 14).

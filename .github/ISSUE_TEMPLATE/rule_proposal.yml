@@ -1,0 +1,47 @@
+name: Rule proposal
+description: Propose a new rule or a change to an existing one.
+labels: [rule]
+body:
+  - type: textarea
+    id: rule
+    attributes:
+      label: The rule
+      description: One or two plain sentences.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Source URL
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Source date (published or last updated)
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: dropdown
+    id: trust
+    attributes:
+      label: Trust label
+      options:
+        - official lab guidance
+        - official doc / standards body / regulator
+        - vendor
+        - single blogger
+        - investor report
+        - older
+    validations:
+      required: true
+  - type: input
+    id: home
+    attributes:
+      label: Home file in references/
+    validations:
+      required: true
+  - type: textarea
+    id: conflict
+    attributes:
+      label: Conflicts with an existing rule?

@@ -8,6 +8,7 @@ Contents:
 - App behaviour sources (added 2026-11-05)
 - End-to-end sources (added 2026-11-05)
 - Added 2026-11-16 (30-day window): Lab posts (notes 07); Retrieval over documents (notes 08); Security and abuse (notes 09); Privacy, handoff and incidents (notes 10); Multimodal, app behaviour and phones (notes 11); AI Elements (notes 12)
+- Added 2026-11-30 (gap fill from official sources older than the window; five Anthropic posts and three live docs)
 - Considered and dropped, including Dropped 2026-11-16 (gap-fill research)
 - Plain warnings
 - Anthropic posts listed on the index but not read (the last table)
@@ -291,6 +292,26 @@ Dropped by the researchers, by topic:
 | AI Elements: Hacker News (4 queries), Reddit archive (4 subreddits), local shadcn MCP tools | No result (no thread in window, timeouts, no project set up) |
 | AI Elements: shadcn TanStack AI helper, `@shadcn/react` Questionnaire page, scroll-fade, Skills | Downloaded, not read (time) |
 
+## Added 2026-11-30 (gap fill, sources outside the 30-day window)
+
+Used by guardrails-and-permissions.md §14, §15; tools.md §11, §12; agent-skills.md; harness-and-loop.md §13; observability.md §13; evals.md §16. The window rule was set aside for these because SKILL.md, "Known gaps", listed each topic as having no in-window source. All pages were fetched and read on 2026-11-30. Each source dates from before 2026-10-31, so none is in the window. They are listed with their real dates.
+
+| Short tag | Title | Org | URL | Date | Trust |
+|---|---|---|---|---|---|
+| MCP security best practices, read 2026-11-30, official doc | Security Best Practices (draft spec) | Model Context Protocol | https://modelcontextprotocol.io/specification/draft/basic/security_best_practices | undated; proof: says Dynamic Client Registration is deprecated as of protocol version 2026-07-28 | official doc (standards body) |
+| Claude computer use docs, read 2026-11-30, official doc | Computer use tool (security considerations) | Anthropic | https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool | undated; proof: names `computer_toolset_20260801` as current. Characters 0 to 100,000 of 115,745 read | official doc |
+| Agent Skills spec, read 2026-11-30, official doc | Agent Skills specification | agentskills.io | https://agentskills.io/specification | undated; no in-window proof. Anthropic's skills post says the format became an open standard on 2025-12-18 | official doc |
+| Anthropic skills, Oct 2025 | Equipping agents for the real world with Agent Skills | Anthropic Engineering | https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills | 2025-10-16 (update note 2025-12-18) | official lab guidance |
+| Anthropic writing tools, Sep 2025 | Writing effective tools for agents, with agents | Anthropic Engineering | https://www.anthropic.com/engineering/writing-tools-for-agents | 2025-09-11 | official lab guidance |
+| Anthropic code execution with MCP, Nov 2025 | Code execution with MCP: Building more efficient agents | Anthropic Engineering | https://www.anthropic.com/engineering/code-execution-with-mcp | 2025-11-04 | official lab guidance |
+| Anthropic multi-agent research, Jun 2025 | How we built our multi-agent research system | Anthropic Engineering | https://www.anthropic.com/engineering/multi-agent-research-system | 2025-06-13 | official lab guidance |
+| Anthropic infrastructure noise, Feb 2026 | Quantifying infrastructure noise in agentic coding evals | Anthropic Engineering | https://www.anthropic.com/engineering/infrastructure-noise | 2026-02-05 | official lab guidance |
+
+Read on 2026-11-30 and not merged:
+- Anthropic "Effective context engineering for AI agents" (2025-09-29, https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents): its rules (context rot, compaction, notes, short subagent summaries) match context-and-cost.md and harness-and-loop.md; the cap of six additions left it out.
+- OpenTelemetry GenAI agent spans page (https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans/): says the conventions moved. The new repo (https://github.com/open-telemetry/semantic-conventions-genai) showed no release, no status and no file list, so nothing was taken.
+- Anthropic engineering index fetched 2026-11-30: 24 articles listed (its counter says 30). Newest: "Migrating our Messages API to Rust" (2026-11-25), off topic. "Building strong safety evaluations" (2026-11-13) and "The components of agent memory" (2026-11-06) were already read.
+
 ## Plain warnings
 
 - **PAIR is 2019/2021 content.** It was written for recommendation and prediction products. It says nothing about LLM agents, tool calls, streaming or generated UI. Use it for trust, feedback, control and error principles only.
@@ -311,6 +332,7 @@ Added 2026-11-16:
 - **Transcript retention (memory-and-privacy.md section G)** applies a CNIL text about session replay tools to chat logs by analogy. CNIL says its measures are not mandatory. No regulator gives a number of days.
 - **Anthropic's own-testing figures.** Figures from the Claude Fable 5.2 prompting guide and three single bullets (tools.md §9, harness-and-loop.md §9, context-and-cost.md §9) have no data linked. They carry "unchecked claim".
 - **AI Elements.** Two libraries share the name. Rules come from the shadcn/ui docs. The Vercel library's own docs and repo failed the date check, so nothing rests on them. Four Conflict lines in ai-elements.md §7 let the official component docs change older rules; all four were confirmed on 2026-11-21 (SKILL.md, "Where sources disagree").
+- **2026-11-30 gap fill.** Eight sources outside the 30-day window were used, because "Known gaps" had no in-window source for those topics. Five are Anthropic posts dated Jun 2025 to Feb 2026; their figures (token multiples, 90.2%, 98.7%, resource limits) come from the lab's own tests with no outside check. The MCP page is a draft spec. The Agent Skills spec page and the computer use doc are undated; only the computer use doc has a version proof. Checkers did not re-read these pages after the 2026-11-30 write-up.
 - **Partly read sources** are marked in the Trust column (both OWASP PDFs, the FMF announcement, the arXiv abstract and others). A rule never claims more than the part that was read.
 - **Checker result, 2026-11-16.** Independent checkers compared every new rule with saved page text. Sources: 99 rows checked, 5 failed on date (listed under "Dropped by the checkers"), 94 kept. The tables above hold 92 rows because two Anthropic posts serve two topics. Rule lines: 926 checked, 79 fixed, 61 removed. Nothing here was re-fetched after that check.
 
@@ -325,13 +347,10 @@ Status 2026-11-16: the index was fetched again (29 articles). These posts stay u
 | 2026-05-25 | How we contain Claude across products | https://www.anthropic.com/engineering/how-we-contain-claude |
 | 2026-04-23 | An update on recent Claude Code quality reports | https://www.anthropic.com/engineering/april-23-postmortem |
 | 2026-03-06 | Eval awareness in Claude Opus 4.6's BrowseComp performance | https://www.anthropic.com/engineering/eval-awareness-browsecomp |
-| 2026-02-05 | Quantifying infrastructure noise in agentic coding evals | https://www.anthropic.com/engineering/infrastructure-noise |
 | 2026-01-21 | Designing AI-resistant technical evaluations | https://www.anthropic.com/engineering/AI-resistant-technical-evaluations |
-| 2025-11-04 | Code execution with MCP | https://www.anthropic.com/engineering/code-execution-with-mcp |
 | 2025-10-20 | Beyond permission prompts: making Claude Code more secure and autonomous | (see index) |
-| 2025-10-16 | Agent Skills | (see index) |
 | 2025-09-29 | Effective context engineering | (see index) |
-| 2025-09-11 | Writing effective tools for agents | (see index) |
-| 2025-06-13 | Multi-agent research system | (see index) |
+
+Status 2026-11-30: five rows were read and merged (multi-agent research, writing tools, infrastructure noise, code execution with MCP, Agent Skills); see "Added 2026-11-30". The rows left are still unread.
 
 Index: https://www.anthropic.com/engineering

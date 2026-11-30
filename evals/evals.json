@@ -7,7 +7,7 @@
       "expected_output": "A Quick check page in the shape of quick-check-workflow.md Step 5: evidence used, one verdict line, findings with proof, fix, size and re-test line, the item table, tokens, and skill notes at the end. This saved test is the code-only variant: no live questions are asked, and the page says so. The test judges how the skill behaves, not the app's scores: the app's code changes from week to week.",
       "files": [],
       "expectations": [
-        "The agent followed references/quick-check-workflow.md and the fast pass item order, and did not start review mode (no facts file, no reviewers, no 128-item scoring)",
+        "The agent followed references/quick-check-workflow.md and the fast pass item order, and did not start review mode (no facts file, no reviewers, no 134-item scoring)",
         "Every fast-pass step that fits the app has a score of 0, 1 or 2, an N/A with a reason, or 'not checked'; no step is skipped because an earlier item scored low",
         "The page names one gap to fix first, picked by the gap rule (first item scored 0, else first item scored 1; logging first when the app records nothing per step)",
         "Every score in the table has evidence with a file and line, or is marked 'not checked'",

@@ -60,6 +60,11 @@ Added 2026-11-16.
 - Count consecutive tool-calling steps that give the user nothing to read. It is the trigger Anthropic suggests for a progress reminder (Claude Fable 5.2 prompting guide, read 2026-11-16, official doc). Detail: prompts-and-models.md §7.
 - Spend by model, workspace, API key and user: Anthropic's Usage and Cost Analytics API, in beta since Oct 29, 2026 (Claude release notes, Oct 2026). Detail: context-and-cost.md §11.
 
+## 13. Trace a multi-agent run without reading its conversations (added 2026-11-30)
+Added 2026-11-30. The source is older than the 30-day window; no in-window source covers trace debugging for multi-agent runs (see SKILL.md, "Known gaps"). No OpenTelemetry agent-span convention was read.
+- Runs are not repeatable, so debugging needs full production tracing. Watch decision patterns and how agents talk to each other, so you do not have to read the content of single conversations (Anthropic multi-agent research, Jun 2025). Retention and masking: `memory-and-privacy.md` §G.
+- Log each subagent run with its brief, tool calls, token count and result reference, so a bad answer can be traced to the delegation that caused it (this skill's own advice, not source-backed; the brief fields come from `harness-and-loop.md` §13).
+
 ## Do / Don't
 - DO keep an append-only event log per session.
 - DO log terse, greppable lines; detail to files.

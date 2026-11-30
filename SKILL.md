@@ -5,9 +5,9 @@ description: Playbook for building, reviewing or fixing an AI agent or AI app en
 
 # AI agent playbook
 
-Rules come from guides dated Nov 2025 to Nov 2026 (PAIR is older, 2019/2021, used for trust and control only). Every source, date and trust label: `references/sources.md`.
+Rules come from guides dated Nov 2025 to Nov 2026, plus eight sources added 2026-11-30 (five Anthropic posts from Jun 2025 to Feb 2026 and three live official docs; PAIR is older, 2019/2021, used for trust and control only). Every source, date and trust label: `references/sources.md`.
 
-Last refresh: 2026-11-16 (Anthropic engineering index checked that day, 29 articles). If today is more than 30 days after this date, tell the user in one line that a refresh is due, then carry on with the task.
+Last refresh: 2026-11-30 (gap fill from official sources older than the 30-day window; Anthropic engineering index checked that day, 24 articles listed). If today is more than 30 days after this date, tell the user in one line that a refresh is due, then carry on with the task.
 
 ## Core rules, ranked by impact
 
@@ -29,7 +29,7 @@ Where sources disagree (tie-break order):
 - Anthropic and other official docs or regulators beat vendor, blogger and practitioner posts.
 - Setproduct (the main chat UI source) wins on chat screen layout and states, unless an official doc covers the same behaviour.
 - Each specific clash is settled in exactly one "Conflict:" line in its home file (grep for it). Main ones: multi-agent router (harness-and-loop.md §1), visibility vs detail (ux-patterns.md §4). Reset vs compaction and evaluator timing are model-dependent: re-test (harness-and-loop.md §1, §5).
-- Date rule (set 2026-11-16): new research uses only sources published or last updated in the 30 days before the research date. The last window was 2026-10-17 to 2026-11-16. Older rules stay. A newer source does not win by its date alone: on a clash, the "Conflict:" line in the home file rules.
+- Date rule (set 2026-11-16): new research uses only sources published or last updated in the 30 days before the research date. The last window was 2026-10-17 to 2026-11-16. Older rules stay. A newer source does not win by its date alone: on a clash, the "Conflict:" line in the home file rules. The 2026-11-30 gap fill used older official sources only where "Known gaps" said no in-window source existed (`references/sources.md`, "Added 2026-11-30").
 - More Conflict lines: full transcripts vs keep little (memory-and-privacy.md §G); planner vs one loop (harness-and-loop.md §9); when to defer tools (tools.md §9); reset vs compaction (context-and-cost.md §12); eval sample size (evals.md §12); messages sent during a run (app-behavior.md §5).
 - AI Elements rulings (ai-elements.md §7, confirmed 2026-11-21): the official shadcn docs win over older rules in four places. (1) Step rows sit inside the chat turn, which softens rule 10 ("activity panel apart from chat"). (2) A running row is open and closes when done. (3) Enter sends, not Cmd+Enter. (4) Scroll threshold 8 px, not 100 px. These rulings stand on AI Elements stacks.
 
@@ -81,7 +81,7 @@ Follow `references/quick-check-workflow.md`:
 Fast and complete: follow `references/review-workflow.md`. Pass the model explicitly to every subagent; use a strong model for reviewers.
 1. Reuse the last saved review; re-check only items whose files changed.
 2. One agent writes a facts file once.
-3. Eight reviewers score all 128 items (20 sections, A to T) in parallel, each with evidence. An item for a feature the app does not have is scored N/A with a reason.
+3. Eight reviewers score all 134 items (20 sections, A to T) in parallel, each with evidence. An item for a feature the app does not have is scored N/A with a reason.
 4. Coverage check: every item scored or marked not checked; never guessed.
 5. Report: verdict, top 5 fixes with source tags, section scores, skill notes in chat. Save `docs/ai-review/latest.md` (shape: `assets/review-report-template.md`).
 
@@ -96,13 +96,14 @@ Short lines, plain words, no em dashes. Lead with the verdict, then a numbered f
 
 | File | What it holds |
 |---|---|
-| `references/harness-and-loop.md` | Loop design, evaluator agents, durable state and session log, startup ritual, reset vs compaction, parallel agents; single loop vs subagents, always-on agents (inbox, timers, outbox), agent memory and dreaming, restarts |
-| `references/tools.md` | Naming, input examples, defer-loading, programmatic calling, code vs model; tools vs skills vs knowledge base, 30-50 tool ceiling, skill sprawl |
+| `references/harness-and-loop.md` | Loop design, evaluator agents, durable state and session log, startup ritual, reset vs compaction, parallel agents; single loop vs subagents, always-on agents (inbox, timers, outbox), agent memory and dreaming, restarts; multi-agent orchestration, scaling rule, briefs, cost multiples (§13) |
+| `references/tools.md` | Naming, input examples, defer-loading, programmatic calling, code vs model; tools vs skills vs knowledge base, 30-50 tool ceiling, skill sprawl; designing task-shaped tools and testing them (§11), MCP tools as code (§12) |
+| `references/agent-skills.md` | Packaging a skill: frontmatter limits, progressive disclosure, size rules, scripts, validation, skill security, allowed-tools Conflict line |
 | `references/context-and-cost.md` | Window hygiene, caching, latency, dollar and token figures for each harness; message threads, append-only history, cost per successful task, effort before routers, context inertia and stale cues, memory index size |
-| `references/evals.md` | Vocabulary, graders, pass@k vs pass^k, capability vs regression, the zero-to-one roadmap; grader calibration, sample size and significance, config reporting, simulated-user evals, run diffs |
-| `references/guardrails-and-permissions.md` | Tiers, classifier design, block rules, miss rates, deny caps, secrets; containment for agents that read untrusted text (§12), MCP servers and skills as a supply chain (§13) |
+| `references/evals.md` | Vocabulary, graders, pass@k vs pass^k, capability vs regression, the zero-to-one roadmap; grader calibration, sample size and significance, config reporting, simulated-user evals, run diffs, infrastructure noise (§16) |
+| `references/guardrails-and-permissions.md` | Tiers, classifier design, block rules, miss rates, deny caps, secrets; containment for agents that read untrusted text (§12), MCP servers and skills as a supply chain (§13), MCP protocol-level security (§14), computer-use agents (§15) |
 | `references/security-and-abuse.md` | Prompt injection through retrieved text, tool results and table rows (Rule of Two, two code gates, data exits); how to build and score an injection regression suite; per-user spend caps, behaviour at the limit, runaway-loop stops |
-| `references/observability.md` | Transcripts, logs, metrics, monitoring, drift; scheduled eval drift alarm, trace mining, replay hooks |
+| `references/observability.md` | Transcripts, logs, metrics, monitoring, drift; scheduled eval drift alarm, trace mining, replay hooks, tracing multi-agent runs (§13) |
 | `references/ux-patterns.md` | Delegation levels, approvals, plans, activity panel, confidence, errors, feedback |
 | `references/ai-elements.md` | Component layer for agent UI: AI Elements (shadcn/ui AI Elements for new builds; the Vercel library is legacy, keep it only where it already exists; see §1). 21 patterns and base components, install, UX-rule-to-component map, AI SDK wiring, accessibility, known issues, Conflict lines (§7) |
 | `references/what-top-apps-do.md` | a16z findings and the builder lessons drawn from them |
@@ -119,13 +120,13 @@ Short lines, plain words, no em dashes. Lead with the verdict, then a numbered f
 | `references/lifecycle.md` | The modes end to end (plan, build, check, audit, fix, launch, run, refresh), the app-type to agent-type chooser, Build mode in phases, fix after a review, launch check, run routine. Skill's own framing; every line points to a home file |
 | `references/review-workflow.md` | How to run a fast, complete review: facts pass, eight parallel reviewers, coverage check, saved results |
 | `references/quick-check-workflow.md` | The Quick check, step by step: probe routes, ask once, limited live test with run cards, evidence ladder, scoring, recommendation page, fix loop, token rules |
-| `references/review-checklist.md` | Scored audit, 128 items in 20 sections (A to T), home file per item, fast pass (the item order and gap rule for the Quick check) |
+| `references/review-checklist.md` | Scored audit, 134 items in 20 sections (A to T), home file per item, fast pass (the item order and gap rule for the Quick check) |
 | `references/sources.md` | Every source with URL, date and trust label; dropped sources; plain warnings |
 | `references/refresh-workflow.md` | How to update this skill: 30-day window, watch list, research, check, the user's yes, merge, verify, close |
 | `evals/evals.json` | The saved tests for this skill itself: eval 1 a Quick check on a live app, eval 2 the plain "make the AI answer better" request, eval 3 a routing test over 8 requests. Run the one that fits the change. `evals/trigger-queries.json` holds the 20 requests used to test when the skill starts |
 | `assets/eval-tasks.starter.json` | Starter file for the 20 to 50 eval tasks: fields from evals.md and 3 fake placeholder tasks to replace |
 | `assets/quick-check-report-template.md` | Page shape for the Quick check: evidence used, verdict, run cards, findings with fix and re-test, items, tokens, skill notes |
-| `assets/review-report-template.md` | Report shape for review mode: verdict, top 5 fixes, section scores, not-checked list, full table with all 128 item IDs |
+| `assets/review-report-template.md` | Report shape for review mode: verdict, top 5 fixes, section scores, not-checked list, full table with all 134 item IDs |
 
 Numbers to calibrate cost and time: `references/context-and-cost.md` §6.
 
@@ -145,6 +146,7 @@ No approved source covers these yet. Do not invent rules; mark anything added "n
 - EU AI Act Art. 50(2) to 50(4): the legal text is read (memory-and-privacy.md §F). Not read, both dated outside the window: which marking techniques count (Code of Practice measures) and guidelines sections 4 to 6.
 - AI Elements: no component for Stop, stopped and error states, 3-part errors, confidence, autonomy levels, history rail, handoff banner or phone layout. Voice and workflow canvas exist in the legacy library only. The `/radix/` and `/aria/` variants were not read.
 - Agent chooser: no source in the 30-day window gives an "app type to agent type" table. `references/lifecycle.md` §2 is the skill's own framing, built from rules already here. Workflow and agent patterns from older posts are not read.
-- Fast pass: no source gives a number for "terse" tool output (D1) or a test for "distinct" tool names (C1). Score them by evidence.
-- Lab guidance with no in-window post: agent observability and trace debugging (Anthropic's post is three days outside), MCP design, eval infrastructure noise, quality postmortems.
-- Unread Anthropic posts that likely fill gaps: context engineering, writing tools, multi-agent research, containment (`references/sources.md`, last table). They stay unread because all are older than the 30-day rule. Newer posts cover part of the same ground.
+- Fast pass: no source gives a number for "terse" tool output (D1) or a test for "distinct" tool names (C1). Score them by evidence. Partly closed 2026-11-30: tools.md §11 gives a 25,000-token default cap for one tool response and a concise-format example, which are a ceiling and an example, not a "terse" threshold.
+- Lab guidance with no in-window post: agent observability and trace debugging (only three lines in observability.md §13 from a 2025 post; no OpenTelemetry agent-span convention read, because the old OTel page moved to a repo whose files were not read) and quality postmortems. Closed 2026-11-30 from older official sources: MCP security (guardrails-and-permissions.md §14), eval infrastructure noise (evals.md §16).
+- Unread Anthropic posts that likely fill gaps: context engineering (read 2026-11-30, nothing new beyond context-and-cost.md, no rule added), containment, postmortems (`references/sources.md`, last table). Read 2026-11-30: writing tools, multi-agent research, code execution with MCP, Agent Skills, infrastructure noise.
+- Still open after the 2026-11-30 fill (all not source-backed): MCP server design beyond security (tool annotations, transport choice, versioning; the MCP spec page read is a draft); computer-use rules from OpenAI or Google; a way to test that a skill triggers when it should beyond `evals/trigger-queries.json`; a dollar budget for long-running or multi-agent runs (only token multiples, harness-and-loop.md §13); agent trace schema (OpenTelemetry).

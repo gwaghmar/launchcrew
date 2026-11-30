@@ -133,6 +133,15 @@ Added 2026-11-16. The Google post is partly read and its worked example has inco
 - Hard-to-replay systems: record timestamps on important events so they can be replayed later as targeted evals (Anthropic fold subagents, Oct 2026).
 - For always-on agents, build evals for how many messages the agent sends: too many is noise, too few misses things (Anthropic always-on agents, Nov 2026).
 
+## 16. Infrastructure is part of the score (added 2026-11-30)
+Added 2026-11-30. The source is older than the 30-day window; no in-window source covers infrastructure noise in evals (see SKILL.md, "Known gaps"). Sample size and spread: §12. Setup match: §13. Clean environment: §6.
+- Resource limits change agentic coding scores. On Terminal-Bench 2.0 the most and the least resourced setups differed by 6 points (p < 0.01) (Anthropic infrastructure noise, Feb 2026).
+- Infra errors fell from 5.8% at strict 1x limits to 2.1% at 3x and 0.5% uncapped. From 1x to 3x the success change was within noise (p = 0.40). Above 3x, success rose about 4 points, because extra resources let agents solve tasks they could not before. At that point the limit changes what the eval measures (Anthropic infrastructure noise, Feb 2026).
+- Set two numbers per task: a guaranteed allocation and a separate hard kill limit. One value used as both causes false out-of-memory kills (Anthropic infrastructure noise, Feb 2026).
+- Choose the gap so that scores at the floor and at the ceiling are within noise of each other (the post's example: 3x). Report the exact multiplier, the time limits and the hardware. Treat them as controlled variables like prompt format or temperature (Anthropic infrastructure noise, Feb 2026).
+- Count infra errors apart from model failures. Run at different times and days to average out noise (Anthropic infrastructure noise, Feb 2026).
+- Do not read a lead of under 3 points between two models as real until their configurations match (Anthropic infrastructure noise, Feb 2026). SWE-bench with RAM raised to 5x gave only +1.54 points, so the effect depends on the task mix.
+
 ## Do / Don't
 - DO build 20 to 50 tasks now, from real failures, with reference solutions.
 - DO grade state in the database or file system.
@@ -150,3 +159,5 @@ Added 2026-11-16. The Google post is partly read and its worked example has inco
 - DON'T call a few points of difference a win without a significance check (§12).
 - DON'T let a broken grader score or drop items silently (§11).
 - DON'T judge a change by the mean alone (§15).
+- DO give each eval task a guaranteed resource amount and a separate kill limit, and report them (§16).
+- DON'T compare two models across different resource or time limits (§16).
