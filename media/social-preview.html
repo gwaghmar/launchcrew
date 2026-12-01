@@ -6,7 +6,7 @@ canvas{position:absolute;inset:0}
 .pill{font-size:19px;color:#555;display:flex;gap:8px;align-items:center;border:1px solid #e5e7eb;border-radius:999px;padding:7px 16px;background:#fff}
 .pill b{color:#111}
 .pill .dot{width:8px;height:8px;border-radius:50%;background:#2563eb}
-h1{font-size:76px;font-weight:500;letter-spacing:-2.5px;line-height:1.04;text-align:center;margin-top:22px}
+h1{font-size:68px;font-weight:500;letter-spacing:-2.5px;line-height:1.04;text-align:center;margin-top:22px}
 .sub{font-size:24px;color:#555;margin-top:16px}
 .panel{margin-top:34px;width:900px;background:#2563eb;border-radius:30px;padding:22px;position:relative;
  background-image:radial-gradient(circle,rgba(255,255,255,.28) 2.2px,transparent 2.6px);background-size:16px 16px;background-color:#2563eb;box-shadow:0 0 0 6px #dbe7fd}
@@ -22,15 +22,15 @@ h1{font-size:76px;font-weight:500;letter-spacing:-2.5px;line-height:1.04;text-al
 </style></head><body>
 <svg id="c" width="1280" height="640" style="position:absolute;inset:0"></svg>
 <div class="wrap">
- <div class="pill"><span class="dot"></span><b>Claude Code skill</b> · 13 ranked rules · 134-item audit</div>
- <h1>The rulebook for building<br>AI agents that hold up</h1>
- <div class="sub">Build, review and fix agents with dated sources and a scored audit.</div>
+ <div class="pill"><span class="dot"></span><b>launchcrew</b> · 6 Claude Code skills · free, MIT</div>
+ <h1>Build your company's AI app,<br>from access check to launch</h1>
+ <div class="sub">Discover what you can reach, prototype as MCP, then build and audit with the playbook.</div>
  <div class="panel"><div class="card">
-  <div class="tabs"><div class="tab">Plan</div><div class="tab">Build</div><div class="tab">Quick check</div><div class="tab on">Audit</div><div class="tab">Fix loop</div><div class="tab">Launch</div><div class="tab">Run</div><div class="tab">Refresh</div></div>
-  <div class="row"><div class="q"><span>&gt;</span> review my agent. is it safe to launch?</div><div class="go">→</div></div>
+  <div class="tabs"><div class="tab on">Discover</div><div class="tab">Idea</div><div class="tab">Connect</div><div class="tab">Prototype</div><div class="tab">Build</div><div class="tab">Audit</div><div class="tab">Launch</div></div>
+  <div class="row"><div class="q"><span>&gt;</span> /launchcrew a finance Q&amp;A agent on our ERP</div><div class="go">→</div></div>
  </div></div>
 </div>
-<div class="foot">github.com/gwaghmar/ai-agent-playbook</div>
+<div class="foot">github.com/gwaghmar/launchcrew</div>
 <script>
 const svg=document.getElementById('c');let out='';let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
 function band(x0,y0,dx,dy,len,w){for(let i=0;i<len;i++)for(let j=-w;j<=w;j++){if(r()<0.35)continue;

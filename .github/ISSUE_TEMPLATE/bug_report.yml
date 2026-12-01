@@ -1,5 +1,5 @@
 name: Bug report
-description: The skill gave a wrong answer, did not start, or a file is broken.
+description: A skill gave a wrong answer, did not start, or a file is broken.
 labels: [bug]
 body:
   - type: textarea
@@ -18,9 +18,9 @@ body:
   - type: input
     id: agent
     attributes:
-      label: Agent and version
+      label: Agent, version and skill name
       description: For example Claude Code, Codex, Cursor.
   - type: input
     id: refresh
     attributes:
-      label: Last refresh date in SKILL.md
+      label: Last refresh date in skills/ai-agent-playbook/SKILL.md

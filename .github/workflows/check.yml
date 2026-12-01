@@ -19,15 +19,42 @@ jobs:
                   print(f'{f}: {e}'); bad += 1
           sys.exit(1 if bad else 0)
           PY
-      - name: Reference paths in SKILL.md exist
+      - name: Reference paths in SKILL.md and step files exist
         run: |
           missing=0
-          for p in $(grep -oE 'references/[A-Za-z0-9._-]+\.md' SKILL.md | sort -u); do
-            [ -f "$p" ] || { echo "missing: $p"; missing=1; }
+          for f in skills/*/SKILL.md skills/launchcrew/steps/*.md; do
+            case "$f" in
+              skills/launchcrew/steps/*) dir=skills/launchcrew ;;
+              *) dir=$(dirname "$f") ;;
+            esac
+            for p in $(grep -oE '(references|assets|templates|steps)/[A-Za-z0-9._/-]+\.[A-Za-z0-9]+' "$f" | sort -u); do
+              [ -f "$dir/$p" ] || { echo "missing: $dir/$p (from $f)"; missing=1; }
+            done
           done
           exit $missing
+      - name: SKILL.md frontmatter keys and name
+        run: |
+          python3 - <<'PY'
+          import glob, os, re, sys
+          allowed = {'name', 'description', 'license', 'metadata', 'allowed-tools', 'compatibility'}
+          bad = 0
+          for f in sorted(glob.glob('skills/*/SKILL.md')):
+              text = open(f).read()
+              m = re.match(r'---\n(.*?)\n---\n', text, re.S)
+              if not m:
+                  print(f'{f}: no frontmatter'); bad += 1; continue
+              keys = re.findall(r'^([A-Za-z][A-Za-z0-9_-]*):', m.group(1), re.M)
+              extra = set(keys) - allowed
+              if extra:
+                  print(f'{f}: unknown keys {sorted(extra)}'); bad += 1
+              nm = re.search(r'^name:\s*(\S+)', m.group(1), re.M)
+              folder = os.path.basename(os.path.dirname(f))
+              if not nm or nm.group(1).strip('"\'') != folder:
+                  print(f'{f}: name does not equal folder {folder}'); bad += 1
+          sys.exit(1 if bad else 0)
+          PY
       - name: No em dashes in Markdown
         run: |
-          if grep -rn --include='*.md' "$(printf '\342\200\224')" .; then
+          if grep -rn --exclude-dir=.git --exclude-dir=node_modules --include='*.md' "$(printf '\342\200\224')" .; then
             echo "em dash found"; exit 1
           fi

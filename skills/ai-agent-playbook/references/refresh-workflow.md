@@ -23,7 +23,7 @@ Names are as written in sources.md. The URLs are there.
 7. Microsoft (ISE Developer Blog, Foundry Blog) and the AWS Machine Learning Blog.
 8. European Commission AI Act pages and CNIL, for the legal items.
 
-Then search for each open line in SKILL.md, "Known gaps". Follow a simple order: search the web first; use logged-in tools last.
+Then search for each open line in known-gaps.md. Follow a simple order: search the web first; use logged-in tools last.
 
 ## Steps
 1. Back up the skill folder first.
@@ -32,11 +32,11 @@ Then search for each open line in SKILL.md, "Known gaps". Follow a simple order:
 4. Show the user a table of every new source: name, date, trust label, and the rules that rest on it. Wait for the user's yes or no on each source.
 5. Merge what the user approved:
    - Each rule goes in its home file with its source tag.
-   - A clash with an older rule gets exactly one Conflict line in the home file. A newer date alone does not win (SKILL.md, "Where sources disagree").
+   - A clash with an older rule gets exactly one Conflict line in the home file. A newer date alone does not win (source-rules.md §3).
    - New checklist items are appended. No ID is renumbered. Update the item and section counts in every place that states them (SKILL.md, review-checklist.md, review-workflow.md, assets/review-report-template.md, evals/evals.json). Give each new item to a reviewer in the review-workflow.md Step 2 table, add its row to the full table in the report template, and add a Step 0 line that says older saved reviews have no score for it.
-   - Add the source rows to sources.md. Remove closed lines from "Known gaps" and keep the open ones.
+   - Add the source rows to sources.md. Remove closed lines from known-gaps.md and keep the open ones.
 6. Verify. Every `file.md §N` pointer resolves. The checklist row count matches the stated count. The saved test in `evals/evals.json` passes.
-7. Close. Update the window dates in SKILL.md (the Date rule line and the Known gaps intro) and in the sources.md Date rule. Then set "Last refresh" in SKILL.md to today's date. Do this last, so a half-finished refresh still shows as due.
+7. Close. Update the window dates in source-rules.md §1 and §3, in SKILL.md (the Known gaps intro) and in the sources.md Date rule. Then set "Last refresh" in SKILL.md to today's date. Do this last, so a half-finished refresh still shows as due.
 
 ## After any other change to this skill
 Run the saved test in `evals/evals.json` (one agent, about 5 minutes). Read its skill notes and fix what they show.

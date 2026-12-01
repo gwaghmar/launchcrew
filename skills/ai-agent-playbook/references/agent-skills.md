@@ -26,7 +26,7 @@ Use when you write, review or ship a skill (a folder with a SKILL.md). Added 202
 - Conflict: `allowed-tools` pre-approves tools, while `guardrails-and-permissions.md` §3 and E2 say no blanket shell rules in auto paths. Follow E2: put only read-only tools or exact commands in `allowed-tools`, never a shell wildcard.
 
 ## 5. Check on this skill itself
-- Description is 956 characters (limit 1024). SKILL.md is under 500 lines. When you add trigger phrases, count the characters first.
+- Description is 758 characters (limit 1024). SKILL.md is under 500 lines. When you add trigger phrases, count the characters first.
 
 ## Do / Don't
 - DO keep SKILL.md short and push detail into one-level-deep files (§2).
