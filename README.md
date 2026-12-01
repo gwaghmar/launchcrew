@@ -1,60 +1,77 @@
-# launchcrew
+<p align="center">
+  <img src="media/social-preview.png" alt="launchcrew. One command. Your company's AI app, live. Lanes: personal, small business, enterprise." width="100%">
+</p>
 
-Build an enterprise AI app end to end with your coding agent, from access check to deploy.
+<p align="center">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2563eb"></a>
+  <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude%20Code-skill-2563eb">
+  <img alt="4 gates" src="https://img.shields.io/badge/safety%20gates-4-f59e0b">
+  <a href="https://github.com/gwaghmar/launchcrew/actions/workflows/check.yml"><img alt="check" src="https://github.com/gwaghmar/launchcrew/actions/workflows/check.yml/badge.svg"></a>
+  <a href="https://github.com/gwaghmar/launchcrew/releases"><img alt="release" src="https://img.shields.io/github/v/release/gwaghmar/launchcrew?color=f59e0b"></a>
+</p>
 
-Free, MIT. Works with Claude Code; other agents untested.
+You have an idea for an AI app on your company's data. You have a coding agent. You do not have an engineering team.
 
-## Who this is for
+Type one command. launchcrew takes the agent from an access check to a deployed app, and stops only where a person should decide. Free, MIT, built for Claude Code.
 
-- Finance or ops people at big companies who have an idea for an AI app and a coding agent, but no engineering team.
-- Cloud and data engineers who want a repeatable path from idea to a governed app.
-- Small businesses that want an AI app on their own data without hiring a team.
+<p align="center">
+  <img src="media/demo.svg" alt="Animated terminal: /launchcrew runs discover, idea, connect, prototype, a gate, build, ui mockups and deploy." width="100%">
+  <br><sub>Illustrative, not a real run.</sub>
+</p>
 
-## Quick start
+## 🚀 Quick start
 
 ```sh
 git clone https://github.com/gwaghmar/launchcrew && sh launchcrew/install.sh
 ```
 
-Start a new Claude Code session in your project folder and type `/launchcrew <what you want>`.
+Start a new Claude Code session in your project folder. Type `/launchcrew <what you want>`.
 
-## How it works
+## 🛤️ Pick a lane
 
-One command: `/launchcrew <what I want>`. It asks one question (personal, small business, or enterprise), then runs the steps on its own. It only reads the file for the step it is on.
+It asks one question: personal, small business or enterprise. Then it runs that lane in order.
 
-| Lane | Steps |
-|---|---|
-| Personal | idea, build, ui, deploy (Vercel) |
-| Small business | idea, connect (only systems you name), build, ui, deploy |
-| Enterprise | discover, idea, connect, prototype, gate, build, ui, evals and audit, launch check, deploy |
+<p align="center">
+  <img src="media/lanes.svg" alt="Three tracks. Personal: idea, build, ui, deploy. Small business: idea, connect, build, ui, deploy. Enterprise: discover, idea, connect, prototype, gate, build, ui, evals and audit, launch check, deploy. Amber diamonds mark the gates." width="100%">
+</p>
 
-`improve` is offered once at the end of every lane.
+At the end of every lane it offers `improve` once. Progress is saved in `.crew/` (add it to `.gitignore`). Run `/launchcrew` again and it picks up at the first missing step.
 
-It stops only at gates:
+## 🛑 Where it stops
 
-1. Permission before each discovery channel, any login, any outside account, and any email use.
+<p align="center">
+  <img src="media/gates.svg" alt="Four gates: permission, test or build, install deploy or spend, pick a mockup." width="100%">
+</p>
+
+1. Permission before each discovery channel, any login, any outside account and any email use.
 2. After the prototype: test with users first, or build the full app.
-3. Before installing packages, deploying, spending money, or writing outside the project.
-4. In the UI step: two mockups built from real references (Pixlpin, plus the user's own picks); the user picks a direction.
+3. Before it installs packages, deploys, spends money or writes outside the project.
+4. In the UI step: two mockups built from real references (Pixlpin and your own picks). You choose one.
 
-State is saved in `.crew/` (add it to `.gitignore`). Run `/launchcrew` again and it resumes from the first missing step.
+A yes covers only that gate. Real company data waits for the data owner's approval.
 
-## Steps
+## Who it is for
+
+- Finance and ops people at big companies with an AI app idea and no engineering team.
+- Cloud and data engineers who want a repeatable path from idea to a governed app.
+- Small businesses that want an AI app on their own data without hiring a team.
+
+## What each step does
 
 | Step | What happens | Writes |
 |---|---|---|
 | discover | Read-only scan of what you can reach | `.crew/discovery.md` |
 | idea | Questions that push back on user, pain, data, systems, metric | `.crew/idea.md` |
 | connect | How to reach each system, who approves it, secrets | `.crew/connect.md` |
-| prototype | Small read-only MCP server to test in Claude, then the decision | `.crew/prototype.md`, `.crew/decision.md` |
-| build | Next.js + TypeScript + shadcn/ui + AI SDK app with spend caps and audit log | code, `.crew/build.md` |
+| prototype | Small read-only MCP server to try in Claude, then the decision | `.crew/prototype.md`, `.crew/decision.md` |
+| build | Next.js, TypeScript, shadcn/ui and AI SDK app with spend caps and an audit log | code, `.crew/build.md` |
 | ui | AI chat UI with shadcn/ui AI Elements, checked at three screen sizes | code, `.crew/ui.md` |
 | deploy | Vercel, AWS, GCP, Azure or Databricks Apps, after a gate | `.crew/deploy.md` |
 | improve | Loop that improves the app, the UI and the skill itself | `.crew/improve.md` |
 
-Audit, fix loop and launch check use the `ai-agent-playbook` skill.
+You set the model per task with env vars. The audit, fix loop and launch check use the `ai-agent-playbook` skill.
 
-## See it work
+## 💬 What a run looks like
 
 Illustrative, not a real run. Questions shortened.
 
@@ -85,9 +102,21 @@ you:     Yes.
 claude:  Live. Smoke test passed. Written to .crew/deploy.md.
 ```
 
-## The playbook
+## How it compares
 
-The `ai-agent-playbook` skill lives in `skills/ai-agent-playbook/`. It picks a mode from what you ask and loads the matching file from its `references/` folder.
+| | A blank prompt | A generic skill pack | launchcrew |
+|---|---|---|---|
+| Starting point | You write each prompt | You pick which skill to run | One command, then a lane |
+| Order of work | Whatever you remember | Up to you | Fixed steps, saved in `.crew/` |
+| Stops for a person | Only if you ask | Depends on the pack | Four named gates |
+| Company access | Not checked | Not its focus | Read-only discovery, asks per channel |
+| Scope | Anything | Anything | AI apps, idea to deploy |
+
+It does less than a general pack on purpose. It only covers the path from idea to a deployed AI app.
+
+## 📚 The playbook
+
+The second skill in this repo is `ai-agent-playbook`. It runs the audit, fix loop and launch check steps, and you can use it alone. It is a ranked set of rules for building, reviewing and fixing AI agents. Every rule cites a dated source with a trust label.
 
 | Mode | Say this | You get |
 |---|---|---|
@@ -96,55 +125,21 @@ The `ai-agent-playbook` skill lives in `skills/ai-agent-playbook/`. It picks a m
 | Quick check | "Make the AI answer better" | A small live test and one page of findings with proof |
 | Review (audit) | "Review the agent", "is this agent safe?" | A scored report over 134 items in 20 sections, plus the top 5 fixes |
 | Fix loop | "Fix the findings" | One fix at a time, each marked fixed, not fixed or worse |
-| Launch check | "Is it ready to launch?" | A go / not yet / not checked list, each line with evidence |
+| Launch check | "Is it ready to launch?" | A go, not yet or not checked list, each line with evidence |
 | Run routine | "Keep the live agent good" | Weekly notes, new eval tasks, alarms |
 | Refresh | "Refresh the playbook" | New rules from the last 30 days, merged only after you say yes |
 
-The 13 core rules, ranked by impact. Each cites a dated source in `skills/ai-agent-playbook/references/sources.md`.
+Read the [full skill](skills/ai-agent-playbook/SKILL.md), the sources in `skills/ai-agent-playbook/references/sources.md` and the known gaps in `skills/ai-agent-playbook/references/known-gaps.md`. Write-up: https://www.govindwaghmare.me/notes/ai-agent-playbook
 
-1. Grade the outcome, not the path or the claim.
-2. Start evals now: 20 to 50 tasks from real failures.
-3. Separate the doer from the judge.
-4. Simplest harness; re-test on every new model.
-5. Keep context lean.
-6. Durable state outside the window.
-7. Layered permissions with a published miss rate.
-8. Name tools distinctly; add input examples.
-9. Exact work in code, intent in the model.
-10. Agent UX: plan, gate, panel, errors.
-11. Assume prompt injection gets through; limit what it can do.
-12. Stack three spend caps and prove each one blocks.
-13. Answers from documents: test the simple option first, then cite, refuse and check access.
+## ⚠️ Not done yet
 
-How it stays current:
-
-- Every rule cites a source with a date and a trust label (official lab guidance, vendor, blogger, older).
-- New research uses only sources published or updated in the 30 days before the research date. Older rules stay.
-- The skill records its last refresh date and tells you in one line if it is more than 30 days old.
-- Refresh mode shows you every new source and merges only after you say yes.
-- Gaps are listed in `skills/ai-agent-playbook/references/known-gaps.md`. Where no source exists, the skill says so.
-
-FAQ:
-
-**Does it work on any stack?** The rules are stack-neutral. The UI parts include optional guidance for React with shadcn/ui AI Elements.
-
-**Will it change my code without asking?** The Quick check and the audit read first. The fix loop changes files only when you ask, one at a time.
-
-**Is this legal advice?** No. The privacy, handoff and incident files cite EU AI Act text but say plainly that they are not legal advice.
-
-**How is it tested?** `skills/ai-agent-playbook/evals/` holds tests for the skill itself and the requests used to test when it starts. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-Write-up: https://www.govindwaghmare.me/notes/ai-agent-playbook
-
-## What it does not do yet
-
-- The Python lane (FastAPI + React) is planned, not built. Build is TypeScript only.
+- The Python lane (FastAPI and React) is planned. Build is TypeScript only.
 - No starter repo. The build step writes the app from instructions and current docs.
-- Discovery needs your permission for each channel (CLI, browser, MCP, Outlook) and only reads. It cannot find what you cannot reach.
-- No measured results yet. There are no published numbers for time saved or quality gained.
+- Discovery needs your yes for each channel (CLI, browser, MCP, Outlook) and only reads. It cannot find what you cannot reach.
+- No measured results. There are no published numbers for time saved or quality gained.
 - Only Claude Code is tested. The `--host` option for Codex, Cursor and Gemini only changes the install folder.
 
-## Install details
+## Install options
 
 ```sh
 sh install.sh                    # launchcrew and ai-agent-playbook into ~/.claude/skills
@@ -156,17 +151,39 @@ sh install.sh --force            # replace skills that already exist
 
 - `--host claude|codex|cursor|gemini` only picks the default folder: `~/.claude/skills`, `${CODEX_HOME:-~/.codex}/skills`, `~/.cursor/skills`, `~/.gemini/skills`. Only claude is tested.
 - `--dir` wins over `--host` and `--project`.
-- The script installs every folder under `skills/`. It stops if any of them already exists, unless you pass `--force`.
-- Run from a checkout it copies local files. Run on its own it clones https://github.com/gwaghmar/launchcrew to a temp folder and copies `skills/*`.
+- The script installs every folder under `skills/`. It stops if one already exists, unless you pass `--force`.
+- From a checkout it copies local files. Run on its own, it clones https://github.com/gwaghmar/launchcrew to a temp folder and copies `skills/*`.
 - Agents that read `AGENTS.md` can start from [AGENTS.md](AGENTS.md).
+
+## ❓ FAQ
+
+**Does it touch my company systems?** It only reads, and only after you say yes to each channel. It never creates, changes or deletes anything, masks IDs and never writes secrets to disk. Deploys and installs have their own gate.
+
+**Does it need admin rights?** No. It checks what you can already reach. If you cannot reach a system, it records that and tells you who to ask. It does not sign in or create accounts for you.
+
+**Which model does it use?** The one you already run in Claude Code. The app it builds lets you set a fast model and a main model through env vars.
+
+**Can I use it for a personal app?** Yes. The personal lane is idea, build, ui and deploy to Vercel.
+
+**Does it cost money?** The skill is free and MIT. Your model usage and any hosting you pick cost what they cost. The deploy gate tells you what it will create before anything runs.
+
+**Does it support Python?** Not yet. If you need Python, it says so and offers the TypeScript lane or a plain plan.
+
+**Will it change my code without asking?** It writes only inside `.crew/` and the app folder. Installing packages and deploying are gated.
+
+## Star history
+
+<a href="https://star-history.com/#gwaghmar/launchcrew&Date">
+  <img alt="Star history chart" src="https://api.star-history.com/svg?repos=gwaghmar/launchcrew&type=Date" width="600">
+</a>
 
 ## Contributing
 
-Rule proposals need a source URL, a date and a trust label. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
+Rule proposals need a source URL, a date and a trust label. Lane or step ideas go in a "Lane or step request" issue. See [CONTRIBUTING.md](CONTRIBUTING.md), the [changelog](CHANGELOG.md), the [code of conduct](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
 
 ## Credits
 
-The step-file layout is inspired by garrytan/gstack (MIT). See [NOTICE.md](NOTICE.md).
+The step-file layout is inspired by [garrytan/gstack](https://github.com/garrytan/gstack) (MIT). UI references in the mockup step come from [Pixlpin](https://pixlpin.com). See [NOTICE.md](NOTICE.md).
 
 ## License
 

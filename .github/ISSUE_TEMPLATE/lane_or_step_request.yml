@@ -1,0 +1,37 @@
+name: Lane or step request
+description: Ask for a new lane, a new step, or a change to an existing step.
+labels: [lane-or-step]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you want?
+      options:
+        - A new lane (for example Python)
+        - A new step
+        - A change to an existing step
+        - A change to a gate
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Which lane or step does it touch?
+      placeholder: "for example: enterprise lane, connect step"
+  - type: textarea
+    id: problem
+    attributes:
+      label: What goes wrong or is missing today?
+      description: Describe what you tried and what happened. Do not paste secrets or company data.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should happen instead?
+      description: Say where it should stop and ask, and what file it should write to `.crew/`.
+  - type: textarea
+    id: safety
+    attributes:
+      label: Does it read, write or deploy anything new?
+      description: Gates stay in place. Say which gate it falls under.
