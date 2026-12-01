@@ -1,0 +1,22 @@
+[
+  {"query": "i want to build an AI app that answers questions from our finance data, i have no engineering team, where do i start", "should_trigger": true},
+  {"query": "make an agent for my company that reads our ServiceNow tickets and drafts replies, take it all the way to deployed", "should_trigger": true},
+  {"query": "build an app on top of azure synapse that shows failing pipelines, lets me ask an agent how to fix them and sends alerts", "should_trigger": true},
+  {"query": "ship this to vercel, its a little ai recipe planner i want for myself", "should_trigger": true},
+  {"query": "launchcrew: assistant for my dental office that checks the booking calendar and answers patient FAQ", "should_trigger": true},
+  {"query": "i have an idea for a chatbot over our snowflake sales tables. can you check what access i have, plan it, build it and deploy it", "should_trigger": true},
+  {"query": "there's a .crew folder in this project from yesterday, continue where we left off", "should_trigger": true},
+  {"query": "small business here, we use shopify and quickbooks. build me an AI helper that finds unpaid orders and put it online", "should_trigger": true},
+  {"query": "turn my idea into a working AI app: weekly summary of my running logs, hosted somewhere i can open on my phone", "should_trigger": true},
+  {"query": "our FP&A team needs an agent that explains budget variances. prototype it first so a few analysts can try it before we build the whole thing", "should_trigger": true},
+  {"query": "fix the failing test in tests/convert.test.ts, it says expected 3 but got 4 after the daylight saving change", "should_trigger": false},
+  {"query": "review the agent in ./my-chat-app and tell me if it is safe to give the wider team", "should_trigger": false},
+  {"query": "the assistant keeps giving wrong totals for APAC, make the AI answer better", "should_trigger": false},
+  {"query": "add a dark mode toggle to the header of my next.js portfolio site", "should_trigger": false},
+  {"query": "why is my synapse pipeline CopyOrders failing with error 2200? here is the message from the monitor tab", "should_trigger": false},
+  {"query": "write a linkedin post announcing the budget app we shipped last week", "should_trigger": false},
+  {"query": "deploy the latest commit of my static blog to github pages", "should_trigger": false},
+  {"query": "what is the difference between an MCP server and a REST API? quick answer", "should_trigger": false},
+  {"query": "create a new claude skill that formats my commit messages", "should_trigger": false},
+  {"query": "run the dev server and take a screenshot of the settings page", "should_trigger": false}
+]

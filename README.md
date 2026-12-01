@@ -139,12 +139,32 @@ The second skill in this repo is `ai-agent-playbook`. It runs the audit, fix loo
 
 Read the [full skill](skills/ai-agent-playbook/SKILL.md), the sources in `skills/ai-agent-playbook/references/sources.md` and the known gaps in `skills/ai-agent-playbook/references/known-gaps.md`. Write-up: https://www.govindwaghmare.me/notes/ai-agent-playbook
 
+## Tests
+
+Run on 2026-12-01 against v2.0.0. Small run: one try per case, no run without the skill for comparison, graded by hand.
+
+| Check | Result |
+|---|---|
+| Behaviour evals, 9 cases, 50 checks | 48 pass, 2 fail |
+| Trigger queries, 10 that should load the skill | 8 loaded it (5 as a skill call, 3 by reading its files) |
+| Trigger queries, 10 that should not | 0 loaded it |
+
+- Fail: after "test with users", `decision.md` held `**Choice:** test`, not the exact text `Choice: test`. The next run still understood it.
+- Fail: after "no" at the deploy gate, `goal.md` listed the blockers but not what the user must do.
+- The deploy case ran twice. The first test app was too thin, so no gate appeared. The result counts the second run, with a fuller app and a message asking to see the gate.
+- The behaviour runs had no terminal. Package installs, real access checks, deploys, the UI step and the audit steps were not tested.
+- A trigger counts if the skill loaded within 3 turns, in a folder with the skill installed. The `skill-creator` trigger script gave no usable result: runs hit a usage limit, and it counts a miss when another tool is used first.
+
+After fixes (v0.3.0 of the skill): the 2 failed cases and the resume case were rerun once each and passed (`Choice: test` written exactly, `User must do:` written, status line printed). The 2 missed trigger queries loaded the skill on one rerun each. Same limits: one try, graded by hand.
+
+Cases and queries are in `skills/launchcrew/evals/`.
+
 ## Not done yet
 
 - The Python lane (FastAPI and React) is planned. Build is TypeScript only.
 - No starter repo. The build step writes the app from instructions and current docs.
 - Discovery needs your yes for each channel (CLI, browser, MCP, Outlook) and only reads. It cannot find what you cannot reach.
-- No measured results. There are no published numbers for time saved or quality gained.
+- No measured results for time saved or quality gained. The tests above only check behaviour.
 - Only Claude Code is tested. The `--host` option for Codex, Cursor and Gemini only changes the install folder.
 
 ## Install options

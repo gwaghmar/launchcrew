@@ -1,10 +1,10 @@
 ---
 name: launchcrew
-description: "Build and ship an AI app from one command: /launchcrew <what you want>. Picks a lane (personal, small business, enterprise) and runs idea, connect, build, UI, deploy. Use for 'build an AI app', 'make an agent for my company', 'ship this to Vercel'."
+description: "Build and ship an AI app from one command: /launchcrew <what you want>. Picks a lane (personal, small business, enterprise) and runs idea, connect, build, UI, deploy. Use when the user wants to BUILD or SHIP something: 'build an AI app', 'make an agent for my company', 'a chatbot over our sales tables', 'AI on our finance data', 'ship this to Vercel', or continue a .crew/ folder. For reviewing or fixing an agent that already exists, use ai-agent-playbook instead."
 license: MIT
 metadata:
   author: "Govind Waghmare"
-  version: "0.2.0"
+  version: "0.3.0"
   risk: "critical"
   category: "ai-agents"
   tags: "router, ai-app, agent, mcp, vercel, enterprise-ai"
@@ -33,11 +33,15 @@ Reading rule: read only the step file for the step you are running. Never read a
 
 ### 1. Start or resume
 
-List `.crew/`. If `goal.md` exists, read it and resume from the first step in the lane whose done-file is missing (skipped steps do not count). If `decision.md` says `Choice: test`, ask for the user feedback, record it in `decision.md`, then re-run the prototype gate before build. If not, create `.crew/` and ask to add `.crew/` to `.gitignore` (it holds access notes). Do it on yes.
+List `.crew/`. If `goal.md` exists, read it and resume from the first step in the lane whose done-file is missing or empty (skipped steps do not count). A done-file for `build` or `ui` only counts if the app folder it names exists; if the code is gone, treat the step as not done. If `decision.md` has a line `Choice: test`, ask for the user feedback, record it in `decision.md`, then re-run the prototype gate before build.
 
-### 2. Ask one question
+On every resume, print one status line before anything else: `Done: <steps>. Next: <step>. Blocked: <blocker or none>.` Read it from `goal.md` and the done-files. This is how the user sees where the run stands without opening anything.
 
-"What kind of app: personal, small business, or enterprise?" Use the request text as the goal. Write `.crew/goal.md` from `templates/goal-template.md` (goal, lane, hard limits, empty Log, empty "Skipped steps"). Do not ask more questions here. The idea step asks the rest.
+If `.crew/` does not exist, create it and add `.crew/` to `.gitignore` without asking (it holds access notes, and this is inside the project). Tell the user in one line.
+
+### 2. Ask the lane
+
+"What kind of app: personal, small business, or enterprise?" Use the request text as the goal. Write `.crew/goal.md` from `templates/goal-template.md` (goal, lane, hard limits, empty Log, empty "Skipped steps"). This is the only question before the idea step. The idea step asks the rest.
 
 ### 3. Pick the lane
 
@@ -95,19 +99,19 @@ If `ai-agent-playbook` is not installed, say so and skip these.
 3. Before installing packages, deploying, spending money, or writing outside the project.
 4. In the ui step: after two mockups, the user picks a direction.
 
-Everything else proceeds without asking. At a gate, say what will happen and wait for a clear yes. A yes covers only that gate.
+Everything else proceeds without asking. At a gate, say what will happen and wait for a clear yes. A yes covers only that gate. A reply that does not answer the gate (for example "no corrections" to a list, or silence) is not a yes: a step that is not a gate continues, a gate asks again.
 
 Ask every choice (the lane, each gate, mockup A or B) as clickable options with the AskUserQuestion tool: 2 to 4 options, the recommended one first, each with a one-line reason. Where that tool does not exist, show numbered options and accept a number.
 
 ### 6. Finish
 
-When the lane is done, offer `improve` once and run it only on a yes. Stop if the user stops or a step is blocked. If blocked, write the blocker in `goal.md` and say what the user must do.
+When the lane is done, offer `improve` once and run it only on a yes. Stop if the user stops or a step is blocked. If blocked, write the blocker in `goal.md` under Blocker, with a line `User must do:` that names the one concrete action (for example "tell me to deploy, or run vercel login"), and say the same to the user.
 
 ## Limitations
 
 - Python lane is planned, not built.
 - No measured results yet on time saved or quality.
-- It reads which files exist. A thin file counts as done, so skim each result.
+- It reads which files exist and that they are not empty. A thin file still counts as done, so skim each result.
 
 ## Safety and side effects
 

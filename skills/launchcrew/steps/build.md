@@ -4,13 +4,15 @@ Reads `.crew/goal.md`, and `idea.md`, `connect.md`, `decision.md` if they exist.
 
 ## Default stack
 
-Next.js + TypeScript + shadcn/ui + the Vercel AI SDK (`ai`). Any provider works through the AI SDK provider packages. A Python lane (FastAPI + React) is planned. It does not exist yet. If the user needs Python, say so and offer the TypeScript lane or a plain plan.
+Next.js + TypeScript + shadcn/ui + the Vercel AI SDK (`ai`). Any provider works through the AI SDK provider packages. A Python lane (FastAPI + React) is planned. It does not exist yet. If the user needs Python, say so before the prototype and offer the TypeScript lane or a plain plan.
 
 Before writing code, check current docs (context7 or the official sites) for exact package names, versions and APIs: Next.js, the AI SDK, the provider package, shadcn/ui. Do not write from memory.
 
 ## Do this
 
 ### 1. Scaffold
+
+If the session has no terminal, write the files, mark `.crew/build.md` as `Unverified: nothing was run`, list the exact commands the user must run (install, dev, type check, lint), and stop at the install gate. Do not claim the app works.
 
 Create the project in a new folder, or in the current one if the user says so. Installing packages is gate 3: say what will change and wait for a yes. Set up shadcn/ui with its CLI. Keep one `.env.example` with variable names only. Make sure `.env*` and `.crew/` are gitignored.
 

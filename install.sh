@@ -80,6 +80,8 @@ for d in "$SKILLS"/*/; do
   name="$(basename "$d")"
   rm -rf "${BASE:?}/$name"
   cp -R "${d%/}" "$BASE/$name"
+  # launchcrew evals hold expected answers; keep them out of the installed copy
+  [ "$name" = "launchcrew" ] && rm -rf "${BASE:?}/$name/evals"
   echo "Installed: $BASE/$name"
 done
 

@@ -6,14 +6,13 @@ Reads `.crew/idea.md` and `.crew/connect.md`. Builds a small read-only MCP serve
 
 ### 1. Pick tools
 
-From `idea.md`, choose 2 to 4 read-only tools that answer the user's real examples. Name each by what it returns. Show the list, say corrections are welcome, then continue. No tool may write, delete or send. Ask which language: Node.js (TypeScript) or Python.
+From `idea.md`, choose 2 to 4 read-only tools that answer the user's real examples. Name each by what it returns. Show the list, say corrections are welcome, then continue. No tool may write, delete or send. Use Node.js (TypeScript), the same stack the build step uses. If the user asks for Python, say the Python lane is not built yet and offer TypeScript.
 
 ### 2. Check the current SDK docs
 
 Before writing code, read the SDK's current docs (context7 or the official site). Use the exact API from the docs.
 
 - TypeScript: `@modelcontextprotocol/sdk`
-- Python: the `mcp` package with FastMCP
 
 ### 3. Build with mock data first
 
@@ -37,7 +36,7 @@ Fill `templates/prototype-template.md` into `.crew/prototype.md`: tools, data us
 
 ### 6. Decision gate
 
-Gate 2. Ask: "Test with real users first, or build the full app?" Give both options and a recommendation with a reason from what the test showed. Write the answer and reason in `.crew/decision.md` from `templates/decision-template.md`. On "test with users", write `Choice: test` in `decision.md` and stop. On the next `/launchcrew` run the router asks for the feedback, records it, and re-runs this gate before build. On "build", write `Choice: build` and continue.
+Gate 2. Ask: "Test with real users first, or build the full app?" Give both options and a recommendation with a reason from what the test showed. Write the answer and reason in `.crew/decision.md` from `templates/decision-template.md`. On "test with users", write the line `Choice: test` in `decision.md` and stop. On the next `/launchcrew` run the router asks for the feedback, records it, and re-runs this gate before build. On "build", write `Choice: build` and continue.
 
 ## Rules
 

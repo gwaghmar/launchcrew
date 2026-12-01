@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- launchcrew 0.3.0. Fixes found by the evals: one question at start (`.crew/` is added to `.gitignore` without asking); `Choice: test` or `Choice: build` as a plain line; a blocked run writes `User must do:`; a non-answer is not a yes at a gate; no-terminal builds are marked unverified; Python is no longer offered in prototype; the description names finance-data and chatbot requests and points review work to ai-agent-playbook; resume checks that files are not empty and that build code exists; `install.sh` leaves launchcrew `evals/` out of the installed copy.
+- New: one status line on every resume (`Done / Next / Blocked`).
+
+- First evals and trigger queries for `launchcrew` in `skills/launchcrew/evals/`. First small run: 48 of 50 checks pass, 2 fail; 18 of 20 trigger queries correct. No step file changed.
+
 ## v2.0.0 (2026-11-30)
 
 Renamed to launchcrew. Repo moves to gwaghmar/launchcrew; GitHub redirects the old URL.
