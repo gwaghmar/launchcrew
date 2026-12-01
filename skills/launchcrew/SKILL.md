@@ -74,6 +74,7 @@ For each step in the lane, in order:
 3. Add one line to the Log in `goal.md`: step, date, result.
 4. Check the result against the goal and hard limits. If the user's answers changed the goal, show the change and ask before editing `goal.md`.
 5. Go straight to the next step. Do not ask for a go-ahead.
+6. Update the JSON in `.crew/panel.html` (steps, gates, mockups, blocker). On first run copy `templates/panel.html` there and tell the user once to open it in a browser. It is a read-only view.
 
 Audit steps call the `ai-agent-playbook` skill, name the mode, then write `.crew/<step>.md`:
 
@@ -95,6 +96,8 @@ If `ai-agent-playbook` is not installed, say so and skip these.
 4. In the ui step: after two mockups, the user picks a direction.
 
 Everything else proceeds without asking. At a gate, say what will happen and wait for a clear yes. A yes covers only that gate.
+
+Ask every choice (the lane, each gate, mockup A or B) as clickable options with the AskUserQuestion tool: 2 to 4 options, the recommended one first, each with a one-line reason. Where that tool does not exist, show numbered options and accept a number.
 
 ### 6. Finish
 

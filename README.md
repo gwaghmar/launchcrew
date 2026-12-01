@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="media/social-preview.png" alt="launchcrew. One command. Your company's AI app, live. Lanes: personal, small business, enterprise." width="100%">
+  <img src="media/hero.png" alt="Illustrative terminal: /launchcrew asks which kind of app this is, with Enterprise, Small business and Personal as options. Headline: One command. Your AI app, live." width="100%">
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@ Type one command. launchcrew takes the agent from an access check to a deployed 
   <br><sub>Illustrative, not a real run.</sub>
 </p>
 
-## 🚀 Quick start
+## Quick start
 
 ```sh
 git clone https://github.com/gwaghmar/launchcrew && sh launchcrew/install.sh
@@ -27,20 +27,28 @@ git clone https://github.com/gwaghmar/launchcrew && sh launchcrew/install.sh
 
 Start a new Claude Code session in your project folder. Type `/launchcrew <what you want>`.
 
-## 🛤️ Pick a lane
+## Pick a lane
 
 It asks one question: personal, small business or enterprise. Then it runs that lane in order.
 
-<p align="center">
-  <img src="media/lanes.svg" alt="Three tracks. Personal: idea, build, ui, deploy. Small business: idea, connect, build, ui, deploy. Enterprise: discover, idea, connect, prototype, gate, build, ui, evals and audit, launch check, deploy. Amber diamonds mark the gates." width="100%">
-</p>
+| Lane | Steps |
+|---|---|
+| Personal | idea, build, ui, deploy |
+| Small business | idea, connect, build, ui, deploy |
+| Enterprise | discover, idea, connect, prototype, gate, build, ui, evals and audit, launch check, deploy |
 
 At the end of every lane it offers `improve` once. Progress is saved in `.crew/` (add it to `.gitignore`). Run `/launchcrew` again and it picks up at the first missing step.
 
-## 🛑 Where it stops
+It also copies `templates/panel.html` to `.crew/panel.html`, a page you open in a browser to see the lane, steps, gates and mockups at a glance.
 
 <p align="center">
-  <img src="media/gates.svg" alt="Four gates: permission, test or build, install deploy or spend, pick a mockup." width="100%">
+  <img src="media/panel.png" alt="The progress page: steps 6 of 10 done, four gates, two mockups and the files in .crew." width="900">
+</p>
+
+## Where it stops
+
+<p align="center">
+  <img src="media/gate.png" alt="Illustrative terminal: Gate 3 asks to install packages and deploy to Vercel, with the commands npm install and vercel deploy listed first, and the options Yes, deploy (Recommended) and Not yet." width="900">
 </p>
 
 1. Permission before each discovery channel, any login, any outside account and any email use.
@@ -71,7 +79,7 @@ A yes covers only that gate. Real company data waits for the data owner's approv
 
 You set the model per task with env vars. The audit, fix loop and launch check use the `ai-agent-playbook` skill.
 
-## 💬 What a run looks like
+## What a run looks like
 
 Illustrative, not a real run. Questions shortened.
 
@@ -114,7 +122,7 @@ claude:  Live. Smoke test passed. Written to .crew/deploy.md.
 
 It does less than a general pack on purpose. It only covers the path from idea to a deployed AI app.
 
-## 📚 The playbook
+## The playbook
 
 The second skill in this repo is `ai-agent-playbook`. It runs the audit, fix loop and launch check steps, and you can use it alone. It is a ranked set of rules for building, reviewing and fixing AI agents. Every rule cites a dated source with a trust label.
 
@@ -131,7 +139,7 @@ The second skill in this repo is `ai-agent-playbook`. It runs the audit, fix loo
 
 Read the [full skill](skills/ai-agent-playbook/SKILL.md), the sources in `skills/ai-agent-playbook/references/sources.md` and the known gaps in `skills/ai-agent-playbook/references/known-gaps.md`. Write-up: https://www.govindwaghmare.me/notes/ai-agent-playbook
 
-## ⚠️ Not done yet
+## Not done yet
 
 - The Python lane (FastAPI and React) is planned. Build is TypeScript only.
 - No starter repo. The build step writes the app from instructions and current docs.
@@ -155,7 +163,7 @@ sh install.sh --force            # replace skills that already exist
 - From a checkout it copies local files. Run on its own, it clones https://github.com/gwaghmar/launchcrew to a temp folder and copies `skills/*`.
 - Agents that read `AGENTS.md` can start from [AGENTS.md](AGENTS.md).
 
-## ❓ FAQ
+## FAQ
 
 **Does it touch my company systems?** It only reads, and only after you say yes to each channel. It never creates, changes or deletes anything, masks IDs and never writes secrets to disk. Deploys and installs have their own gate.
 

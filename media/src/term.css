@@ -1,0 +1,33 @@
+*{box-sizing:border-box;margin:0}
+/* One color system for hero, gate, panel frame and demo.svg */
+:root{
+  --page:#ffffff;--ink:#0b1220;--muted:#475569;
+  --blue:#2563eb;--blue-deep:#1d4ed8;
+  --navy:#0a1330;--navy-bar:#101c42;--navy-ln:#22336b;
+  --t-ink:#eaf0ff;--t-dim:#a3b3d9;--t-blue:#7fa9ff;
+  --sel-bg:#142a66;--sel-ln:#3b66d9;--sel-desc:#c9d8fb;
+  --amber:#f59e0b;--amber-bg:#2a2210;
+  --dot:#2563eb;--ring:#9dbaf5;--frame-dot:rgba(255,255,255,.42);
+}
+body{font-family:"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--page);position:relative;overflow:hidden}
+.dots{position:absolute;inset:0;pointer-events:none}
+/* blue dotted frame, fine white dot grid on it */
+.frame{position:relative;padding:16px;border-radius:24px;background-color:var(--blue);
+  background-image:radial-gradient(circle,var(--frame-dot) 1.1px,transparent 1.5px);background-size:9px 9px;
+  box-shadow:0 18px 50px -18px rgba(37,99,235,.55),0 0 0 1px rgba(29,78,216,.9)}
+.term{background:var(--navy);border-radius:12px;overflow:hidden;font-family:"SF Mono",Menlo,Monaco,Consolas,monospace;color:var(--t-ink);border:1px solid var(--navy-ln)}
+.bar{background:var(--navy-bar);height:38px;display:flex;align-items:center;padding:0 16px;gap:8px;position:relative;border-bottom:1px solid var(--navy-ln)}
+.bar i{width:12px;height:12px;border-radius:50%;display:block}
+.bar b{position:absolute;left:0;right:0;text-align:center;font-weight:400;font-size:12.5px;color:var(--t-dim)}
+.body{padding:20px 24px 22px;font-size:15px;line-height:1.5}
+.p{color:var(--t-blue)} .dim{color:var(--t-dim)}
+.q{margin-top:18px;font-weight:600}
+.q .gt{color:var(--amber)}
+.opt{display:flex;gap:12px;padding:8px 12px;margin:6px -12px 0;border-radius:6px;border:1px solid transparent}
+.opt .m{width:14px;color:var(--t-blue);flex:none}
+.opt.sel{background:var(--sel-bg);border-color:var(--sel-ln)}
+.opt .t b{font-weight:600}
+.opt .t span{display:block;color:var(--t-dim);font-size:13.5px}
+.opt.sel .t span{color:var(--sel-desc)}
+.rec{color:var(--t-blue);font-weight:400}
+.hint{margin-top:14px;color:var(--t-dim);font-size:13px}

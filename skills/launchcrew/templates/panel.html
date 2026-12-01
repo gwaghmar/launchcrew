@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>launchcrew progress</title>
+<style>
+:root{--blue:#2563eb;--blue-soft:#dbeafe;--amber:#f59e0b;--amber-soft:#fef3c7;--ink:#1f2937;--mute:#6b7280;--line:#e5e7eb;--panel:#f3f4f6;--green:#16a34a;--red:#b91c1c;--red-soft:#fee2e2}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;padding:24px 16px 48px}
+main{max-width:1100px;margin:0 auto;display:grid;gap:16px}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-.4px}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:18px}
+.lane{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+.lane b{background:var(--blue);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px}
+section{background:var(--panel);border-radius:16px;padding:16px}
+h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:12px;font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.step{align-content:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;min-width:0}
+.dot{grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;border:2px solid var(--line);color:var(--mute);background:#fff}
+.sname{font-weight:600;overflow-wrap:anywhere}
+.sstat{font-size:13px;color:var(--mute)}
+.step.done{border-color:#bfdbfe}.step.done .dot{background:var(--blue);border-color:var(--blue);color:#fff}
+.step.current{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}.step.current .dot{border-color:var(--blue);color:var(--blue)}.step.current .sstat{color:var(--blue);font-weight:600}
+.step.skipped{border-style:dashed;opacity:.75}
+.step a{color:inherit;text-decoration:none}
+.step a:hover .sname,.step a:focus-visible .sname{text-decoration:underline}
+.cols{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:768px){.cols{grid-template-columns:1fr 1fr}}
+.gates{list-style:none;padding:0;display:grid;gap:8px}
+.gate{background:#fff;border-radius:12px;border:2px solid var(--line);padding:10px 12px;display:flex;align-items:center;gap:10px;min-width:0}
+.gate .n{flex:none;width:28px;height:28px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+.gate .gname{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.pill{flex:none;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--line);color:var(--mute)}
+.gate.passed .n{background:var(--blue);color:#fff}.gate.passed .pill{background:var(--blue-soft);color:var(--blue)}
+.gate.waiting{border-color:var(--amber)}.gate.waiting .n{background:var(--amber);color:#fff}.gate.waiting .pill{background:var(--amber-soft);color:#92400e}
+.mocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mock{display:block;background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.mock:hover,.mock:focus-visible{border-color:var(--blue)}
+.thumb{position:relative;aspect-ratio:4/3;background:var(--blue-soft);display:grid;gap:5px;padding:10px;align-content:start}
+.thumb s{display:block;height:8px;border-radius:3px;background:#bfdbfe;text-decoration:none}
+.thumb s:nth-child(1){width:100%;background:#93c5fd}.thumb s:nth-child(2){width:45%;height:26px;background:var(--blue)}.thumb s:nth-child(3){width:70%}.thumb s:nth-child(4){width:30%;height:12px;background:var(--amber)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.mock span{display:block;padding:8px 12px;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.files{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.files a{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:10px;padding:5px 12px;color:var(--blue);font-size:14px;text-decoration:none;overflow-wrap:anywhere}
+.files a:hover,.files a:focus-visible{border-color:var(--blue)}
+.blocker{background:var(--red-soft);border:2px solid #fca5a5;color:#7f1d1d}
+.blocker h2{color:var(--red)}
+.empty{color:var(--mute);font-size:14px}
+footer{color:var(--mute);font-size:13px}
+[hidden]{display:none!important}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true">&#8599;</span>launchcrew</div>
+    <div class="lane">Lane <b id="lane"></b></div>
+  </header>
+  <section aria-labelledby="h-steps">
+    <h2 id="h-steps">Steps <span id="count"></span></h2>
+    <div class="bar" aria-hidden="true"><i id="fill" style="width:0"></i></div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+  <section class="blocker" id="blocker" hidden aria-labelledby="h-block"><h2 id="h-block">Blocker</h2><p id="blockertext"></p></section>
+  <div class="cols">
+    <section aria-labelledby="h-gates"><h2 id="h-gates">Gates</h2><ul class="gates" id="gates"></ul></section>
+    <section aria-labelledby="h-mocks"><h2 id="h-mocks">Mockups</h2><div class="mocks" id="mocks"></div><p class="empty" id="nomocks">No mockups yet. The ui step builds two.</p></section>
+  </div>
+  <section aria-labelledby="h-files"><h2 id="h-files">Files in .crew</h2><ul class="files" id="files"></ul></section>
+  <footer>Read-only view. Make choices in the chat. Reload this page after each step.</footer>
+</main>
+
+<script id="crew-state" type="application/json">
+{
+  "lane": "Enterprise",
+  "steps": [
+    {"name": "discover", "status": "done", "file": "discovery.md"},
+    {"name": "idea", "status": "done", "file": "idea.md"},
+    {"name": "connect", "status": "done", "file": "connect.md"},
+    {"name": "prototype", "status": "done", "file": "prototype.md"},
+    {"name": "gate", "status": "done", "file": "decision.md"},
+    {"name": "build", "status": "done", "file": "build.md"},
+    {"name": "ui", "status": "current", "file": "ui.md"},
+    {"name": "evals and audit", "status": "next", "file": "audit.md"},
+    {"name": "launch check", "status": "next", "file": "launch.md"},
+    {"name": "deploy", "status": "next", "file": "deploy.md"}
+  ],
+  "gates": [
+    {"n": 1, "name": "Permission", "status": "passed"},
+    {"n": 2, "name": "Test or build", "status": "passed"},
+    {"n": 3, "name": "Install, deploy, spend", "status": "not reached"},
+    {"n": 4, "name": "Pick a mockup", "status": "waiting"}
+  ],
+  "mockups": [
+    {"label": "A", "path": "mockups/a.png"},
+    {"label": "B", "path": "mockups/b.png"}
+  ],
+  "blocker": "Waiting for you to pick mockup A or B in the chat."
+}
+</script>
+
+<script>
+(function () {
+  var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  var $ = function (id) { return document.getElementById(id); };
+  var safe = function (p) { return typeof p === "string" && p && !/^[a-z][a-z0-9+.-]*:/i.test(p) && p.charAt(0) !== "/" && p.indexOf("..") < 0; };
+  var s;
+  try { s = JSON.parse($("crew-state").textContent); } catch (e) { s = { lane: "state unreadable", steps: [] }; }
+  $("lane").textContent = s.lane || "not set";
+  var steps = s.steps || [], done = 0, label = { done: "Done", current: "In progress", next: "Next", skipped: "Skipped" }, mark = { done: "✓", current: "●", next: "", skipped: "–" };
+  steps.forEach(function (st, i) {
+    if (st.status === "done") done++;
+    var li = el("li", "step " + (label[st.status] ? st.status : "next"));
+    li.appendChild(el("span", "dot", mark[st.status] || String(i + 1)));
+    var name = safe(st.file) ? (function () { var a = el("a", null); a.href = st.file; a.appendChild(el("span", "sname", st.name)); return a; })() : el("span", "sname", st.name);
+    li.appendChild(name);
+    li.appendChild(el("span", "sstat", label[st.status] || "Next"));
+    $("steps").appendChild(li);
+  });
+  $("count").textContent = steps.length ? "(" + done + " of " + steps.length + " done)" : "";
+  $("fill").style.width = steps.length ? Math.round(100 * done / steps.length) + "%" : "0";
+  var gl = { passed: "Passed", waiting: "Waiting for you", "not reached": "Not reached" };
+  (s.gates || []).forEach(function (g) {
+    var k = gl[g.status] ? g.status.replace(" ", "-") : "not-reached";
+    var li = el("li", "gate " + k);
+    li.appendChild(el("span", "n", String(g.n)));
+    li.appendChild(el("span", "gname", g.name));
+    li.appendChild(el("span", "pill", gl[g.status] || "Not reached"));
+    $("gates").appendChild(li);
+  });
+  var m = s.mockups || [];
+  $("nomocks").hidden = m.length > 0;
+  m.forEach(function (x) {
+    var a = el("a", "mock"); if (safe(x.path)) { a.href = x.path; a.target = "_blank"; a.rel = "noopener"; }
+    var t = el("div", "thumb"); for (var i = 0; i < 4; i++) t.appendChild(el("s"));
+    if (safe(x.path) && /\.(png|jpe?g|webp|gif|svg)$/i.test(x.path)) { var im = el("img"); im.alt = ""; im.src = x.path; im.onerror = function () { im.remove(); }; t.appendChild(im); }
+    a.appendChild(t); a.appendChild(el("span", null, "Mockup " + x.label));
+    $("mocks").appendChild(a);
+  });
+  var seen = {};
+  steps.concat([{ file: "goal.md" }]).forEach(function (st) {
+    if (!safe(st.file) || seen[st.file]) return; seen[st.file] = 1;
+    var li = el("li"), a = el("a", "mono", st.file); a.href = st.file; li.appendChild(a); $("files").appendChild(li);
+  });
+  if (s.blocker) { $("blockertext").textContent = s.blocker; $("blocker").hidden = false; }
+})();
+</script>
+</body>
+</html>
